@@ -1,0 +1,85 @@
+{
+  "group": "Word documents",
+  "intro": "Editable Word files. Fields in [square brackets] are placeholders. Install Geist and IBM Plex Mono first, or Word substitutes another font.",
+  "items": [
+    {
+      "title": "Proposal",
+      "note": "Cover, need, systems, delivery, price and acceptance.",
+      "status": "template",
+      "files": [
+        {
+          "label": "DOCX",
+          "path": "templates/documents/ixean-proposal.docx"
+        }
+      ],
+      "previews": [
+        "templates/documents/previews/ixean-proposal-01.png",
+        "templates/documents/previews/ixean-proposal-02.png",
+        "templates/documents/previews/ixean-proposal-03.png"
+      ]
+    },
+    {
+      "title": "Quotation",
+      "note": "One page with an item table and terms. Totals are typed in, not calculated.",
+      "status": "template",
+      "files": [
+        {
+          "label": "DOCX",
+          "path": "templates/documents/ixean-quotation.docx"
+        }
+      ],
+      "previews": [
+        "templates/documents/previews/ixean-quotation-01.png"
+      ]
+    },
+    {
+      "title": "Technical report",
+      "note": "Starts with the result, then method, measurements and limits.",
+      "status": "template",
+      "files": [
+        {
+          "label": "DOCX",
+          "path": "templates/documents/ixean-technical-report.docx"
+        }
+      ],
+      "previews": [
+        "templates/documents/previews/ixean-technical-report-01.png",
+        "templates/documents/previews/ixean-technical-report-02.png",
+        "templates/documents/previews/ixean-technical-report-03.png",
+        "templates/documents/previews/ixean-technical-report-04.png"
+      ]
+    },
+    {
+      "title": "User manual",
+      "note": "Every section is outlined. Engineering must write the safety and flying steps.",
+      "status": "template",
+      "files": [
+        {
+          "label": "DOCX",
+          "path": "templates/documents/ixean-user-manual.docx"
+        }
+      ],
+      "previews": [
+        "templates/documents/previews/ixean-user-manual-01.png",
+        "templates/documents/previews/ixean-user-manual-02.png",
+        "templates/documents/previews/ixean-user-manual-03.png",
+        "templates/documents/previews/ixean-user-manual-04.png",
+        "templates/documents/previews/ixean-user-manual-05.png"
+      ]
+    },
+    {
+      "title": "Quick-start guide",
+      "note": "Six steps for the box.",
+      "status": "template",
+      "files": [
+        {
+          "label": "DOCX",
+          "path": "templates/documents/ixean-quick-start-guide.docx"
+        }
+      ],
+      "previews": [
+        "templates/documents/previews/ixean-quick-start-guide-01.png"
+      ]
+    }
+  ]
+}

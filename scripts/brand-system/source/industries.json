@@ -1,0 +1,339 @@
+[
+  {
+    "slug": "defense",
+    "name": "Defense and military",
+    "short": "Defense",
+    "summary": "ISR and counter-drone systems for units that cannot count on communications.",
+    "subtitle": "Drones for wide-area search, counter-drone defense and room clearing. The AI runs on board, so a mission doesn’t depend on a cloud connection.",
+    "facts": [
+      [
+        "Systems",
+        "Lawin, Uwak and Keris"
+      ],
+      [
+        "Cameras",
+        "RGB, thermal and infrared"
+      ],
+      [
+        "Processing",
+        "On the drone, with no cloud connection"
+      ],
+      [
+        "Built in",
+        "The Philippines"
+      ]
+    ],
+    "problem": [
+      "Most search and tracking drones are still flown by remote control. Their range is limited by the strength of the signal, and each operator can usually fly only one. Jamming can cut the link and give away the operator’s position.",
+      "GPS can be jammed as well. A drone that needs a pilot link, GPS or a cloud server stops being useful when that link is lost. IXEAN systems move detection, navigation and coordination onto the drone."
+    ],
+    "systems": [
+      {
+        "name": "Lawin",
+        "kind": "Wide-area search and tracking",
+        "body": "The operator sets a search area. The swarm divides it, searches it, tracks what it finds and flies back, with no control link after launch."
+      },
+      {
+        "name": "Uwak",
+        "kind": "Flank watch in buildings",
+        "body": "Micro drones about 200 by 200 mm that perch in a cleared room, see in total darkness and alert the squad when one of them detects a target."
+      },
+      {
+        "name": "Keris",
+        "kind": "Counter-drone",
+        "body": "An interceptor that launches automatically, locks onto a hostile drone and brings it down with kinetic energy."
+      },
+      {
+        "name": "Landas",
+        "kind": "Navigation without GPS",
+        "body": "Estimates position from inertial sensors alone, so a drone can fly to waypoints and return home while its GPS is jammed."
+      }
+    ],
+    "sections": [
+      {
+        "title": "What each system needs to keep working",
+        "terms": [
+          {
+            "term": "Pilot link",
+            "body": "Lawin needs no communications link or operator input after launch. Keris can finish an intercept without a pilot link. Uwak is semi-autonomous and works with an operator nearby."
+          },
+          {
+            "term": "GPS",
+            "body": "Lawin carries Landas, which keeps the drone on course when GPS is jammed."
+          },
+          {
+            "term": "Computing",
+            "body": "Mata, our detection software, runs on a standard CPU on the drone at more than 40 frames per second. It needs no GPU and no server."
+          },
+          {
+            "term": "Light",
+            "body": "Mata has a second model for thermal cameras. Uwak carries an infrared floodlight camera and a model trained on infrared images."
+          }
+        ]
+      },
+      {
+        "title": "Maritime patrol",
+        "paragraphs": [
+          "For patrols at sea, such as in the West Philippine Sea, Lawin can carry an infrared floodlight camera with an AI model trained on infrared imagery. This covers search and tracking in low light."
+        ]
+      },
+      {
+        "title": "Who you work with",
+        "paragraphs": [
+          "We design the hardware, write the AI and integrate both in-house, and we sell directly to defense and security organizations in the region. Your team works with the engineers who build the system, from configuration to technical support."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "critical-infrastructure",
+    "name": "Security and critical infrastructure",
+    "short": "Infrastructure",
+    "summary": "Search and rescue after disasters, and surveys of key sites.",
+    "subtitle": "Drone swarms for search and rescue, public safety in dense cities and solar farm inspection.",
+    "facts": [
+      [
+        "Systems",
+        "Lawin Urban, Lawin Solar and Uwak"
+      ],
+      [
+        "Cameras",
+        "RGB, thermal and infrared"
+      ],
+      [
+        "Paths",
+        "Street-following or grid"
+      ],
+      [
+        "Operators",
+        "One per swarm"
+      ]
+    ],
+    "problem": [
+      "Cities and large sites are watched mostly with fixed cameras and foot patrols. Fixed cameras have blind spots, and patrols lack the speed, reach and overhead view of a drone. Flying camera drones one at a time needs an operator for each, so covering more ground takes more operators.",
+      "After a typhoon, finding people stranded in flooded areas depends on covering wide areas fast. On a solar farm, faults too small for an inspector to see add up across thousands of panels before total output visibly drops."
+    ],
+    "systems": [
+      {
+        "name": "Lawin Urban",
+        "kind": "Public safety, search and rescue",
+        "body": "A version of Lawin for dense cities. It flies street-following paths around large buildings and searches with thermal and RGB cameras."
+      },
+      {
+        "name": "Lawin Solar",
+        "kind": "Solar farm inspection",
+        "body": "A version of Lawin for utility-scale solar. It finds micro-cracks, failing bypass diodes and damaged junction boxes, and can patrol the site to deter trespassers."
+      },
+      {
+        "name": "Uwak",
+        "kind": "Indoor and perimeter security",
+        "body": "A micro drone with night vision that can perch out of sight and alert its operator when it detects someone."
+      }
+    ],
+    "sections": [
+      {
+        "title": "How a sweep works",
+        "steps": [
+          {
+            "title": "Divide the site",
+            "body": "The fleet splits the city sector or solar farm into subregions, one for each drone."
+          },
+          {
+            "title": "Fly planned paths",
+            "body": "Lawin Urban follows streets and routes around large buildings. Lawin Solar flies a grid over the rows of panels."
+          },
+          {
+            "title": "Analyze on board",
+            "body": "Each drone runs its RGB and thermal images through onboard AI as it flies. It looks for people in a search, and for damaged panels in an inspection."
+          },
+          {
+            "title": "Report to one operator",
+            "body": "Results stream to a single operator, who can send a drone back to a point for a closer look."
+          }
+        ]
+      },
+      {
+        "title": "Finding people after a disaster",
+        "paragraphs": [
+          "The same detector that tracks people for defense work can be used to look for survivors. Thermal cameras help at night and wherever people are hard to pick out from the background.",
+          "Lawin Urban will also let an operator hold a drone in a hover over a chosen point, follow one person, or take full manual control."
+        ]
+      },
+      {
+        "title": "Other sites",
+        "paragraphs": [
+          "Lawin Urban and Lawin Solar are both adaptations of Lawin. Our AI is built as modular components, so our engineers can configure it to another site’s data and procedures, and our manufacturing partners build the hardware to match."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "logistics",
+    "name": "Logistics and supply chain",
+    "short": "Logistics",
+    "summary": "Autonomous sweeps of supply routes, yards and storage areas.",
+    "subtitle": "Lawin can sweep a supply route, yard or storage area on its own, with one operator running several drones.",
+    "facts": [
+      [
+        "System",
+        "Lawin, configured to your routes"
+      ],
+      [
+        "Search radius",
+        "2 to 3 km (short-range frame), 5 to 8 km (long-range frame)"
+      ],
+      [
+        "Detects",
+        "People, in RGB and thermal"
+      ],
+      [
+        "Navigation",
+        "Works without GPS"
+      ]
+    ],
+    "problem": [
+      "Supply routes run through places with no cameras and poor signal. Guards and escort vehicles see one stretch at a time. A single camera drone sees further, but it needs its own pilot and a steady control link.",
+      "Lawin was designed for searching wide areas under those limits. The drones coordinate with each other, so one operator can cover a corridor that would otherwise need a pilot for every drone."
+    ],
+    "systems": [
+      {
+        "name": "Lawin",
+        "kind": "Route and yard sweeps",
+        "body": "A swarm that searches an area set by GPS coordinates, shares detections between drones and returns on its own."
+      },
+      {
+        "name": "Landas",
+        "kind": "Navigation without GPS",
+        "body": "Keeps a drone on course from its inertial sensors where GPS is jammed or unavailable."
+      },
+      {
+        "name": "Diwa",
+        "kind": "Swarm coordination",
+        "body": "Divides the work between drones and lets any drone call others over to help search an area."
+      }
+    ],
+    "sections": [
+      {
+        "title": "How a route sweep would work",
+        "steps": [
+          {
+            "title": "Mark the corridor",
+            "body": "The operator sets the stretch of road, yard or perimeter to cover by GPS coordinates."
+          },
+          {
+            "title": "Split it between drones",
+            "body": "Each drone takes one section and flies a zigzag pattern, which can be tuned for a slower, thorough pass or a faster scan."
+          },
+          {
+            "title": "Share detections",
+            "body": "When a drone detects people it keeps them in view, sends their GPS coordinates in real time and can call the nearest free drone to help."
+          },
+          {
+            "title": "Return",
+            "body": "After a set time, the swarm flies back to the operator."
+          }
+        ]
+      },
+      {
+        "title": "What to plan for",
+        "terms": [
+          {
+            "term": "Route length",
+            "body": "A corridor that extends past the search radius needs more than one launch point."
+          },
+          {
+            "term": "Coverage hours",
+            "body": "Each sweep runs for a set time. Continuous coverage means rotating drones, so the hours you need decide the size of the fleet."
+          },
+          {
+            "term": "What to detect",
+            "body": "Mata is built to detect people and drones. Other targets, such as open gates or damaged cargo, would need a model trained on your images."
+          }
+        ]
+      },
+      {
+        "title": "If you already run drones",
+        "paragraphs": [
+          "Mata, Landas and Diwa also run on robots made by others. We can supply them as separate modules, so you can add onboard detection, GPS-free navigation or swarm coordination to a fleet you already have."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "agriculture",
+    "name": "Agriculture and survey",
+    "short": "Agriculture",
+    "summary": "Low-cost autonomous monitoring over land too large to cover by hand.",
+    "subtitle": "Drones that fly a planned grid over farms, forest and survey sites too large to cover by hand.",
+    "facts": [
+      [
+        "System",
+        "Lawin, configured to your land"
+      ],
+      [
+        "Pattern",
+        "Zigzag grid, split between drones"
+      ],
+      [
+        "Cameras",
+        "RGB and thermal"
+      ],
+      [
+        "Processing",
+        "On the drone, on a standard CPU"
+      ]
+    ],
+    "problem": [
+      "Checking a large farm or forest on foot is slow, so most of it goes unseen between visits. A single drone is faster, but it needs a pilot and covers one block at a time.",
+      "Rural land often has weak mobile signal too, which makes it hard to rely on a system that uploads its images for analysis. Lawin analyzes images on board and divides the land between several drones."
+    ],
+    "systems": [
+      {
+        "name": "Lawin",
+        "kind": "Grid coverage",
+        "body": "Splits an area into one rectangle per drone. Each drone climbs to a set altitude and flies its own part of the grid."
+      },
+      {
+        "name": "Lawin Solar",
+        "kind": "Row-by-row inspection",
+        "body": "Our closest existing example. It flies a grid over rows of solar panels and classifies faults from thermal and RGB images."
+      },
+      {
+        "name": "Mata",
+        "kind": "Onboard image analysis",
+        "body": "Detection software that runs on an ordinary CPU with no GPU, which keeps the cost of each drone down."
+      }
+    ],
+    "sections": [
+      {
+        "title": "How a survey works",
+        "steps": [
+          {
+            "title": "Mark the land",
+            "body": "The operator sets the area by GPS coordinates, and the swarm divides it."
+          },
+          {
+            "title": "Fly the grid",
+            "body": "Each drone flies a zigzag path from the nearest corner. The pattern can be tuned for a thorough pass or a faster scan."
+          },
+          {
+            "title": "Analyze and return",
+            "body": "Images are analyzed on the drone during the flight. When the time set for the survey is up, the swarm flies back."
+          }
+        ]
+      },
+      {
+        "title": "What it can detect",
+        "paragraphs": [
+          "Mata is built to detect people and drones, and Lawin Solar applies it to damaged panels. Crop work, such as counting trees or finding stressed plants, needs a model trained on images from your land. Our engineers would build that with your team."
+        ]
+      },
+      {
+        "title": "Forest and conservation work",
+        "paragraphs": [
+          "Surveying and environmental conservation are among the civilian uses we develop for. The same grid can cover forest and watershed land, and people detection could help rangers find intruders in protected areas."
+        ]
+      }
+    ]
+  }
+]

@@ -5,11 +5,11 @@
 //          positioned from the measured HTML layout
 // All copy comes from lib/content.mjs, which quotes ixean.tech.
 import { join } from 'node:path';
-import PptxGenJS from 'pptxgenjs';
-import { ASSETS, COLORS, logoTag, rgbOf, writeOut } from '../lib/brand.mjs';
+import { ASSETS, logoTag, writeOut } from '../lib/brand.mjs';
 import { APPLICATIONS, COMPANY_COPY, CONTACT, HEADLINES, INDUSTRIES, PLATFORMS, PROBLEM, SIAS, SOFTWARE } from '../lib/content.mjs';
 import { fieldSvg } from '../lib/circuit.mjs';
 import { searchDiagram, stackMatrix } from '../lib/diagrams.mjs';
+import { measure, writePptx } from '../lib/pptx.mjs';
 import { MARKER, doc, eyebrow, photo, rows, tag, twoTone } from '../lib/kit.mjs';
 
 const DIR = join(ASSETS, 'templates', 'slides');
@@ -244,107 +244,48 @@ function slides() {
   return build.map((make, index) => make(index + 1));
 }
 
-// ---------- PPTX from the measured layout ----------
-
-// Runs in the page: every [data-t] element as a text box with its box, type style, and coloured runs.
-function measure() {
-  const parse = (colour) => colour.match(/[\d.]+/g).map(Number);
-  return [...document.querySelectorAll('.slide')].map((section) => {
-    const origin = section.getBoundingClientRect();
-    const boxes = [...section.querySelectorAll('[data-t]')].map((element) => {
-      const style = getComputedStyle(element);
-      const box = element.getBoundingClientRect();
-      const runs = [];
-      const walk = (node, colour) => {
-        for (const child of node.childNodes) {
-          if (child.nodeType === 3) {
-            if (child.textContent) runs.push({ text: child.textContent, colour });
-          } else if (child.nodeName === 'BR') runs.push({ br: true });
-          else walk(child, parse(getComputedStyle(child).color));
-        }
-      };
-      walk(element, parse(style.color));
-      const size = parseFloat(style.fontSize);
-      return {
-        x: box.left - origin.left,
-        y: box.top - origin.top,
-        w: box.width,
-        h: box.height,
-        font: style.fontFamily.split(',')[0].replace(/['"]/g, '').trim(),
-        size,
-        weight: Number(style.fontWeight),
-        lineHeight: style.lineHeight === 'normal' ? 1.2 : parseFloat(style.lineHeight) / size,
-        spacing: style.letterSpacing === 'normal' ? 0 : parseFloat(style.letterSpacing),
-        upper: style.textTransform === 'uppercase',
-        align: style.textAlign === 'center' ? 'center' : 'left',
-        runs,
-      };
-    });
-    return { theme: section.dataset.theme, boxes };
-  });
+// One short deck per product for a first meeting: cover, product, how it works, software, contact.
+function shortDeck(product, visual) {
+  return [
+    slide(
+      'dark',
+      photo(product.studio, { style: `position:absolute;right:0;top:0;width:1200px;height:900px`, hud: product.kind }) +
+        `<div class="abs" style="left:${M}px;top:80px">${logoTag('horizontal-no-tagline-on-dark', { width: 300 })}</div>` +
+        `<h1 class="t-h abs" style="left:${M - 12}px;bottom:150px;font-size:236px;letter-spacing:-0.055em;line-height:0.85" data-t>${product.name}</h1>` +
+        `<div class="abs t-mono" style="left:${M}px;bottom:64px"><span data-t>${product.tags}</span></div>` +
+        `<div class="abs" style="right:${M}px;bottom:56px">${tag(HEADLINES.cta)}</div>`,
+    ),
+    productHero(product, 2),
+    productSteps(product, 3, visual),
+    sias(4),
+    closing(),
+  ];
 }
 
-const toHex = (channels) => channels.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('').toUpperCase();
+const VISUALS = {
+  lawin: () => `<div style="padding-top:20px">${searchDiagram()}</div>`,
+  uwak: (product) => photo(product.field, { style: 'aspect-ratio:4/3', node: true }),
+  keris: (product) => photo(product.field, { style: 'aspect-ratio:4/3', pos: '60% 50%' }),
+};
 
-// PowerPoint has no per-run opacity worth relying on, so a translucent colour is blended onto the slide background.
-function solid([r, g, b, a = 1], background) {
-  const base = rgbOf(background);
-  return toHex([r, g, b].map((value, index) => value * a + base[index] * (1 - a)));
-}
-
-async function writePptx(layout, backgrounds) {
-  const pptx = new PptxGenJS();
-  pptx.layout = 'LAYOUT_WIDE'; // 13.333 x 7.5 in
-  pptx.title = 'IXEAN company deck';
-  pptx.company = 'IXEAN Solutions Inc.';
-  const inch = (px) => (px * 13.333) / W;
-  const point = (px) => (px * 960) / W;
-  layout.forEach((item, index) => {
-    const page = pptx.addSlide();
-    const background = item.theme === 'dark' ? COLORS.obsidian : COLORS.white;
-    page.background = { color: background.slice(1) };
-    page.addImage({ data: `image/png;base64,${backgrounds[index].toString('base64')}`, x: 0, y: 0, w: 13.333, h: 7.5 });
-    for (const box of item.boxes) {
-      const parts = box.runs.map((run) =>
-        run.br
-          ? { text: '', options: { breakLine: true } }
-          : { text: box.upper ? run.text.toUpperCase() : run.text, options: { color: solid(run.colour, background) } },
-      );
-      // A little extra width keeps PowerPoint from wrapping a line one word earlier than the browser did.
-      const slack = Math.min(box.w * 0.04, 24);
-      const centred = box.align === 'center';
-      page.addText(parts, {
-        x: inch(box.x - (centred ? slack : 0)),
-        y: inch(box.y),
-        w: inch(box.w + slack * (centred ? 2 : 1)),
-        h: inch(box.h),
-        margin: 0,
-        valign: 'top',
-        align: box.align,
-        // The static font files name the 500 weight as its own family ("Geist Medium").
-        fontFace: box.weight === 500 ? `${box.font} Medium` : box.font,
-        fontSize: Number(point(box.size).toFixed(1)),
-        bold: box.weight >= 600,
-        charSpacing: Number(point(box.spacing).toFixed(2)),
-        // Exact line pitch in points, so lines land where the browser put them.
-        lineSpacing: Number(point(box.size * box.lineHeight).toFixed(1)),
-        fit: 'none',
-        wrap: true,
-      });
-    }
-  });
-  return pptx.write({ outputType: 'nodebuffer' });
+async function writeDeck(ctx, name, title, pages, slidesDir = null) {
+  const html = doc(`<body>${pages.join('')}</body>`, CSS);
+  const size = { width: W, height: H };
+  writeOut(join(DIR, `${name}.pdf`), await ctx.renderer.pdf(html));
+  const shots = (await ctx.renderer.elements(html, '.slide', size, 1)).map((shot) => shot.data);
+  shots.forEach((data, index) => writeOut(join(DIR, slidesDir ?? name, `slide-${String(index + 1).padStart(2, '0')}.png`), data));
+  const layout = await ctx.renderer.evaluate(html, size, measure);
+  const bare = (await ctx.renderer.elements(html.replace('<body>', '<body class="notext">'), '.slide', size, 1)).map((shot) => shot.data);
+  writeOut(join(DIR, `${name}.pptx`), await writePptx(layout, bare, { w: W, h: H, inchPerPx: 13.333 / W, title }));
+  return shots;
 }
 
 export async function buildDeck(ctx) {
-  const pages = slides();
-  const html = doc(`<body>${pages.join('')}</body>`, CSS);
-  writeOut(join(DIR, 'ixean-company-deck.pdf'), await ctx.renderer.pdf(html));
-  const shots = await ctx.renderer.elements(html, '.slide', { width: W, height: H }, 1);
-  shots.forEach((shot, index) => writeOut(join(DIR, 'ixean-company-deck', `slide-${String(index + 1).padStart(2, '0')}.png`), shot.data));
-  ctx.previews.deck = shots.map((shot) => shot.data);
-  const layout = await ctx.renderer.evaluate(html, { width: W, height: H }, measure);
-  const bare = await ctx.renderer.elements(html.replace('<body>', '<body class="notext">'), '.slide', { width: W, height: H }, 1);
-  writeOut(join(DIR, 'ixean-company-deck.pptx'), await writePptx(layout, bare.map((shot) => shot.data)));
-  return shots.length + 2;
+  ctx.previews.deck = await writeDeck(ctx, 'ixean-company-deck', 'IXEAN company deck', slides());
+  let count = ctx.previews.deck.length + 2;
+  for (const product of PLATFORMS) {
+    const shots = await writeDeck(ctx, `ixean-${product.id}-deck`, `IXEAN ${product.name}`, shortDeck(product, VISUALS[product.id](product)));
+    count += shots.length + 2;
+  }
+  return count;
 }

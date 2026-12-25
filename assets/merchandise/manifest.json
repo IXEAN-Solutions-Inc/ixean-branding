@@ -1,0 +1,49 @@
+{
+  "group": "Merchandise",
+  "intro": "Placement concepts for clothing and desk items, and a print-ready sticker sheet.",
+  "items": [
+    {
+      "title": "Clothing",
+      "note": "Send the logo files, not this drawing, to the supplier. Pantone matches are still to be chosen.",
+      "status": "concept",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "merchandise/ixean-merch-clothing.pdf"
+        }
+      ],
+      "previews": [
+        "merchandise/previews/ixean-merch-clothing-01.png",
+        "merchandise/previews/ixean-merch-clothing-02.png"
+      ]
+    },
+    {
+      "title": "Desk items",
+      "note": "Mug, notebook and bag.",
+      "status": "concept",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "merchandise/ixean-merch-desk.pdf"
+        }
+      ],
+      "previews": [
+        "merchandise/previews/ixean-merch-desk.png"
+      ]
+    },
+    {
+      "title": "Sticker sheet",
+      "note": "A5. The product stickers use the proposed lockups.",
+      "status": "proposed",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "merchandise/ixean-sticker-sheet-a5.pdf"
+        }
+      ],
+      "previews": [
+        "merchandise/previews/ixean-sticker-sheet-a5.png"
+      ]
+    }
+  ]
+}

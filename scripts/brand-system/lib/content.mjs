@@ -196,3 +196,57 @@ export const COMPANY_COPY = {
     ['Built in', 'The Philippines'],
   ],
 };
+
+// Fuller copy for the two civilian versions of Lawin, from their pages on ixean.tech.
+export const APPLICATION_SHEETS = {
+  'lawin-urban': {
+    kind: 'Autonomous urban surveillance drones',
+    summary: 'A version of Lawin for public safety and search and rescue in dense cities, where fixed cameras have blind spots and foot patrols can’t cover the ground.',
+    specs: [
+      ['Built for', 'Public safety and search and rescue'],
+      ['Flight', 'Street-following paths'],
+      ['Cameras', 'Thermal and RGB'],
+      ['Software', 'SIAS'],
+    ],
+    problem: 'A single drone can’t assess a sector quickly, covering more ground takes more operators, and operator fatigue creeps into the surveillance. This matters most in typhoon season, when finding people stranded in flooded areas depends on covering wide areas fast.',
+    modesTitle: 'Four flight modes',
+    modesNote: 'Each Lawin Urban drone will have four modes.',
+    modes: [
+      ['Fully autonomous', 'Flies grid searches or street-following paths.'],
+      ['Tracking', 'Follows a designated target on its own.'],
+      ['Semi-autonomous command', 'Flies to a waypoint the operator picks and hovers there.'],
+      ['Manual FPV', 'Gives the pilot full first-person control of the drone.'],
+    ],
+    closing: 'The fleet will be managed through an interface that lets one operator command many drones at once.',
+  },
+  'lawin-solar': {
+    kind: 'Autonomous inspection drone swarm',
+    summary: 'Swarm inspection for utility-scale solar farms. It finds micro-cracks and failing diodes before they show up as lost output.',
+    specs: [
+      ['Built for', 'Utility-scale solar facilities'],
+      ['Finds', 'Micro-cracks, failing bypass diodes, damaged junction boxes'],
+      ['Flight', 'Pre-programmed grid path'],
+      ['Software', 'SIAS, with Mata and Diwa'],
+    ],
+    problem: 'Micro-cracks, failing bypass diodes and damaged junction boxes can leave a panel looking healthy. Manual and single-drone inspection doesn’t scale, so the data arrives too slowly to act on.',
+    modesTitle: 'Three flight modes',
+    modesNote: 'One operator can run a whole swarm instead of one drone each.',
+    modes: [
+      ['Fully autonomous', 'Grid search over the whole site.'],
+      ['Semi-autonomous', 'Flies to a point and hovers to inspect a specific fault.'],
+      ['Manual FPV', 'Low-latency manual control for close inspection when a person needs to take over.'],
+    ],
+    closing: 'Small faults are caught while they are still cheap to fix.',
+  },
+};
+
+export const MILESTONES = [
+  'R&D and business headquarters at the JGIC Laguna campus.',
+  'Fast-tracked into the Animo Labs Founders Circle, and selected as a wildcard for the Square One incubation cohort.',
+  'Technical resource partner for the “Build Your Drones” workshop series.',
+];
+
+export const LEADERS = [
+  ['Izak Cabanilla', 'Founder and Chief of Technology'],
+  ['Edgardo Jopson', 'Chief Executive and Co-Founder'],
+];

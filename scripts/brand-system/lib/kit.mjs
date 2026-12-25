@@ -57,6 +57,8 @@ p,h1,h2,h3{margin:0;font-weight:inherit;font-size:inherit}
 .hud i:nth-child(3){left:0;bottom:0;border-left-width:${u(0.75)};border-bottom-width:${u(0.75)}}
 .hud i:nth-child(4){right:0;bottom:0;border-right-width:${u(0.75)};border-bottom-width:${u(0.75)}}
 .hud b{position:absolute;left:${u(5)};top:${u(4.5)};font:500 ${u(4.6)}/1 ${FONTS.mono};letter-spacing:0.0625em;text-transform:uppercase;color:${COLORS.electricCyan}}
+.ph{color:var(--accent);border-bottom:1px dashed var(--accent)}
+.phbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:${u(3)};border:1px dashed var(--accent);color:var(--accent);background:rgba(var(--fg),${ALPHA.surface});padding:${u(6)}}
 .hair{height:1px;background:rgba(var(--fg),${ALPHA.lineStrong})}
 `;
 
@@ -87,3 +89,9 @@ export function photo(name, { style = '', night = false, node = false, hud = nul
 
 // Two-tone headline: the strong clause at full strength, the other at the faint step.
 export const twoTone = (strong, soft, softFirst = false) => (softFirst ? `<span class="dim">${soft}</span> ${strong}` : `${strong} <span class="dim">${soft}</span>`);
+
+// Placeholders. Inline: [text] in the accent colour with a dashed underline. Box: a dashed frame that names
+// what goes there. Every unfinished detail uses one of these, so nothing unfinished can pass as final.
+export const ph = (text) => `<span class="ph">[${text}]</span>`;
+export const phBox = (title, note = '', style = '') =>
+  `<div class="phbox" style="${style}"><p class="t-mono"><span data-t>[${title}]</span></p>${note ? `<p style="font-size:${u(6.5)};line-height:1.35"><span data-t>${note}</span></p>` : ''}</div>`;

@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { ASSETS, COLORS, ROOT, THEMES, contrast, ratioText, rgbOf } from './lib/brand.mjs';
 import { ALPHA } from './steps/tokens.mjs';
 
-const FOLDERS = ['guidelines', 'patterns', 'typography', 'ui', 'templates', 'products'];
+const FOLDERS = ['guidelines', 'patterns', 'typography', 'ui', 'templates', 'products', 'icons', 'diagrams', 'merchandise', 'hardware', 'interface', 'video'];
 const TEXT_TYPES = /\.(svg|css|json|html)$/;
 const BRAND = new Set(Object.values(COLORS).map((hex) => hex.toUpperCase()));
 const failures = [];
@@ -59,7 +59,22 @@ for (const path of files.filter((file) => /datasheets[\\/].*\.pdf$/.test(file)))
   if (pageCount(path) !== 1) fail(`${name(path)}: ${pageCount(path)} pages, expected 1`);
 }
 
-// 4. Contrast of every text token on its theme background (WCAG 2.2 AA body text: 4.5:1).
+// 4. Every file a manifest lists exists, and every previewed PDF has one page per preview.
+let listed = 0;
+for (const path of files.filter((file) => file.endsWith('manifest.json'))) {
+  for (const item of JSON.parse(readFileSync(path, 'utf8')).items) {
+    for (const file of [...item.files.map((entry) => entry.path), ...item.previews]) {
+      listed += 1;
+      if (!files.includes(join(ASSETS, file))) fail(`${name(path)}: lists missing file ${file}`);
+    }
+    for (const { path: file } of item.files.filter((entry) => entry.path.endsWith('.pdf'))) {
+      const count = pageCount(join(ASSETS, file));
+      if (count !== item.previews.length) fail(`${file}: ${count} pages, ${item.previews.length} previews`);
+    }
+  }
+}
+
+// 5. Contrast of every text token on its theme background (WCAG 2.2 AA body text: 4.5:1).
 const toHex = (channels) => `#${channels.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;
 const over = (fg, bg, alpha) => toHex(rgbOf(fg).map((value, index) => value * alpha + rgbOf(bg)[index] * (1 - alpha)));
 const rows = [];
@@ -78,6 +93,7 @@ for (const theme of Object.values(THEMES)) {
 }
 
 console.log(`files checked: ${files.length} (${sized} sized PNGs)`);
+console.log(`manifests: ${listed} listed files`);
 console.log(`guidelines: ${guidelinePages} pages`);
 console.log(`contrast on theme background:\n${rows.join('\n')}`);
 if (failures.length > 0) {

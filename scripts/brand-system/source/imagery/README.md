@@ -13,3 +13,8 @@ Replace a file here with a higher-resolution original when one is available: kee
 | `uwak-studio.webp`, `uwak-with-remote.webp` | Uwak, studio |
 | `keris-studio.webp`, `keris-render.webp` | Keris, studio and render |
 | `mata-detection.webp`, `landas-plots.webp` | Mata detection view and Landas test plots |
+| `lawin-field-low.webp` | Lawin flying low over open land |
+| `team-bench.webp`, `team-field.webp` | IXEAN engineers, from the company and careers pages |
+| `workshop-solder.webp`, `workshop-talk.webp` | "Build Your Drones" workshop, from the newsroom |
+
+`source/industries.json` holds the copy of the four industry pages, taken from `src/data/industries.ts` in the ixean-website repository.

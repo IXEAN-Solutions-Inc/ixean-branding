@@ -9,11 +9,14 @@ From the repository root:
 ```bash
 cd scripts/brand-system && npm install && cd ../..
 node scripts/brand-system/build.mjs            # every step
-node scripts/brand-system/build.mjs patterns   # one step: patterns, tokens, products, templates, deck, datasheets, social, guidelines
+node scripts/brand-system/build.mjs patterns   # one step: patterns, tokens, products, templates, deck, datasheets, social,
+                                               # sales, graphics, campaign, events, objects, interface, documents, video, guidelines
 node scripts/brand-system/verify.mjs
 ```
 
-A full run takes about 25 seconds. `guidelines` embeds previews of the other outputs, so it always runs `templates`, `deck`, `datasheets`, and `social` too.
+A full run takes about three minutes, most of it `video`. Steps can run at the same time in separate processes. `IXEAN_FILM=keris node build.mjs video` renders one film. `documents` needs LibreOffice and `pdftoppm`; `video` needs `ffmpeg`.
+
+The newer steps publish through `lib/publish.mjs`, which writes a PDF at real size, previews, an editable PPTX where useful, and a `manifest.json` for each folder. The website's `/brand-kit` page reads those manifests: after a rebuild, run `node scripts/sync-brand-kit.mjs ../ixean-branding` in the ixean-website repository. `guidelines` embeds previews of the other outputs, so it always runs `templates`, `deck`, `datasheets`, and `social` too.
 
 ## Prerequisites
 
