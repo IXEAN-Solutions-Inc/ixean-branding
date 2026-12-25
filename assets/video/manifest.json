@@ -1,0 +1,82 @@
+{
+  "group": "Videos",
+  "intro": "Landscape and vertical, ending on the logo animation. They are silent: add a licensed music track or voice-over if you need one.",
+  "items": [
+    {
+      "title": "Lawin",
+      "note": "Field footage and the search diagram.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "MP4 landscape",
+          "path": "video/ixean-video-lawin-1920x1080.mp4"
+        },
+        {
+          "label": "MP4 vertical",
+          "path": "video/ixean-video-lawin-1080x1920.mp4"
+        }
+      ],
+      "previews": [
+        "video/previews/ixean-video-lawin-1920x1080.png",
+        "video/previews/ixean-video-lawin-1080x1920.png"
+      ]
+    },
+    {
+      "title": "Uwak",
+      "note": "Field footage and the two-person diagram.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "MP4 landscape",
+          "path": "video/ixean-video-uwak-1920x1080.mp4"
+        },
+        {
+          "label": "MP4 vertical",
+          "path": "video/ixean-video-uwak-1080x1920.mp4"
+        }
+      ],
+      "previews": [
+        "video/previews/ixean-video-uwak-1920x1080.png",
+        "video/previews/ixean-video-uwak-1080x1920.png"
+      ]
+    },
+    {
+      "title": "Keris storyboard",
+      "note": "There is no Keris flight footage yet, so three shots are marked as placeholders.",
+      "status": "template",
+      "files": [
+        {
+          "label": "MP4 landscape",
+          "path": "video/ixean-video-keris-1920x1080.mp4"
+        },
+        {
+          "label": "MP4 vertical",
+          "path": "video/ixean-video-keris-1080x1920.mp4"
+        }
+      ],
+      "previews": [
+        "video/previews/ixean-video-keris-1920x1080.png",
+        "video/previews/ixean-video-keris-1080x1920.png"
+      ]
+    },
+    {
+      "title": "Company explainer",
+      "note": "The problem, the approach and the three drones.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "MP4 landscape",
+          "path": "video/ixean-video-explainer-1920x1080.mp4"
+        },
+        {
+          "label": "MP4 vertical",
+          "path": "video/ixean-video-explainer-1080x1920.mp4"
+        }
+      ],
+      "previews": [
+        "video/previews/ixean-video-explainer-1920x1080.png",
+        "video/previews/ixean-video-explainer-1080x1920.png"
+      ]
+    }
+  ]
+}

@@ -41,8 +41,9 @@ Every deliverable that the [asset standards](asset-standards.md) call for, and w
 | Photography style | ✅ monochrome with cyan frame brackets. ⚠️ Source photographs are copied from ixean.tech, at most 2,534 px wide. A shoot is needed for print. | [brand-guidelines.md](brand-guidelines.md#photography) |
 | Product naming and lockups | ⚠️ Naming rules written. Lockups for nine names are proposed, not approved by IXEAN. | `assets/products/` |
 | Brand review | ✅ twelve findings with proposals. Most need a decision from IXEAN. | [brand-review.md](brand-review.md) |
-| Iconography | ⬜ Not defined | — |
-| Interface palette for product software (warning, alert, success) | ⬜ Not defined. See the review, item 5. | — |
+| Iconography | ✅ thirty 24 px line icons as SVG, plus a sprite | `assets/icons/` |
+| Diagrams | ⚠️ Six, dark and light. Drawn from the descriptions on ixean.tech, not yet checked by an engineer. SVG text needs IBM Plex Mono installed. | `assets/diagrams/` |
+| Operator interface | ⚠️ Concept with sample data. Warning, alert, and success colours are still not defined, so status uses shape and word. See the review, item 5. | `assets/interface/` |
 
 ## Templates
 
@@ -51,6 +52,15 @@ Every deliverable that the [asset standards](asset-standards.md) call for, and w
 | Company deck, 16 slides | ⚠️ PDF and PPTX with website copy and photographs. PPTX text is editable over a background image per slide. Checked in LibreOffice with the brand fonts installed, not yet in PowerPoint, Keynote, or Google Slides. | `assets/templates/slides/` |
 | Datasheets: Lawin, Uwak, Keris, SIAS software | ✅ one A4 page each, PDF, RGB | `assets/templates/datasheets/` |
 | Social kit: product, statement, and number posts, story, banners | ✅ 15 images | `assets/templates/social/` |
+| Short product decks: Lawin, Uwak, Keris, 5 slides each | ⚠️ PDF and PPTX, same limits as the company deck | `assets/templates/slides/` |
+| Sales and press: capability statement, brochure, four industry sheets, Lawin Urban and Lawin Solar datasheets, case study, press fact sheet | ⚠️ Registration numbers, past projects, phone, address, and biographies are placeholders | `assets/templates/sales/` |
+| Word documents: proposal, quotation, technical report, user manual, quick-start guide | ⚠️ Checked in LibreOffice only. Engineering must write the safety and flying sections. | `assets/templates/documents/` |
+| Post templates: news, event, workshop, hiring, quote | ✅ PPTX and PNG | `assets/templates/campaign/` |
+| Events: roll-up, backdrop, posters, table signs, badges, certificates | ⚠️ RGB, real size with bleed. Photographs are too small for the banner and posters and are marked for replacement. Sizes not confirmed with a supplier. | `assets/templates/events/` |
+| Merchandise | ⚠️ Placement concepts, plus a print-size sticker sheet. No Pantone matches. | `assets/merchandise/` |
+| Hardware labels and packaging | ⚠️ Proposed. Uses the unapproved lockups. Ratings, sizes, and safety wording must come from engineering. | `assets/hardware/` |
+| Product videos: Lawin, Uwak, explainer | ⚠️ 1920×1080 and 1080×1920, silent. Footage is enlarged from 720p. | `assets/video/` |
+| Keris video | ⬜ Storyboard only. There is no flight footage. | `assets/video/` |
 | Blank slide template | ⚠️ PPTX with five layouts. Rendered and checked in LibreOffice only, not yet opened in PowerPoint, Keynote, or Google Slides. Fonts are named, not embedded. | `assets/templates/slides/` |
 | Letterhead, A4 and US Letter | ⚠️ DOCX. Checked in LibreOffice only. The address and phone are placeholders. | `assets/templates/letterhead/` |
 | Business card, 85×55 mm, 3 mm bleed | ⚠️ Vector PDF in RGB, not CMYK. No Pantone. Proof with the printer. | `assets/templates/business-card/` |

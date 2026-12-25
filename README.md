@@ -11,6 +11,7 @@ The IXEAN brand in every format the team needs: the logo (vector, print, web, ap
 
 - **Download everything:** [ixean-brand-kit.zip](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest/download/ixean-brand-kit.zip) (no GitHub account needed). Video masters for editors are on the [release page](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest).
 - **Brand guidelines (PDF):** [ixean-brand-guidelines.pdf](assets/guidelines/ixean-brand-guidelines.pdf), for vendors and partners.
+- **See and download everything on one page:** https://ixean-website.pages.dev/brand-kit
 - **Company deck (PDF):** [ixean-company-deck.pdf](assets/templates/slides/ixean-company-deck.pdf). Datasheets and social posts are in [`assets/templates/`](assets/templates/).
 - **See the animations live:** https://ixean-logo-motion.pages.dev
 
@@ -56,7 +57,13 @@ assets/
 ├── ui/             dark and light UI theme as CSS and JSON tokens
 ├── patterns/       circuit pattern: seamless SVG tiles, 4K backgrounds, trace rule
 ├── products/       proposed product lockups (Lawin, Uwak, Keris, ...) as SVG and PNG
-├── templates/      company deck, datasheets, social kit, letterhead, business card, email signature
+├── templates/      decks, datasheets, sales sheets, Word documents, event print, social posts, stationery
+├── icons/          thirty line icons as SVG
+├── diagrams/       how the systems work, dark and light
+├── interface/      operator interface concept
+├── merchandise/    placement concepts and a sticker sheet
+├── hardware/       rating plates, decals, and packaging (proposed)
+├── video/          product videos, landscape and vertical
 ├── guidelines/     brand guidelines PDF and its pages as PNG
 └── motion/
     ├── video/      MP4 (H.264): 16:9, square, vertical, loaders

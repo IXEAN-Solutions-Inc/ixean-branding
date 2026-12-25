@@ -1,0 +1,36 @@
+{
+  "group": "Operator interface",
+  "intro": "A concept for the console that runs a swarm. It follows the interface described on the website and uses sample data.",
+  "items": [
+    {
+      "title": "Console screen",
+      "note": "Map, live detection and swarm list, in dark and light.",
+      "status": "concept",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "interface/ixean-interface-console.pdf"
+        }
+      ],
+      "previews": [
+        "interface/previews/ixean-interface-console-01.png",
+        "interface/previews/ixean-interface-console-02.png"
+      ]
+    },
+    {
+      "title": "Component sheet",
+      "note": "Buttons, status marks, fields, alerts and icons. Warning, alert and success colors need your decision.",
+      "status": "concept",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "interface/ixean-interface-components.pdf"
+        }
+      ],
+      "previews": [
+        "interface/previews/ixean-interface-components-01.png",
+        "interface/previews/ixean-interface-components-02.png"
+      ]
+    }
+  ]
+}

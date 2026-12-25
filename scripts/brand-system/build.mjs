@@ -1,15 +1,24 @@
 // Builds the brand system on top of the generated logo files. Run after scripts/static/build.mjs:
 //   node scripts/brand-system/build.mjs [step ...]
-// Steps: patterns, tokens, products, templates, deck, datasheets, social, guidelines. With no arguments every step runs.
+// Steps: patterns, tokens, products, templates, deck, datasheets, social, sales, graphics, campaign, events, objects, interface,
+//   documents (needs LibreOffice and pdftoppm), video (needs ffmpeg), guidelines. With no arguments every step runs.
 import { openRenderer } from './lib/brand.mjs';
+import { buildCampaign } from './steps/campaign.mjs';
 import { buildDatasheets } from './steps/datasheets.mjs';
 import { buildDeck } from './steps/deck.mjs';
+import { buildDocuments } from './steps/documents.mjs';
+import { buildEvents } from './steps/events.mjs';
+import { buildGraphics } from './steps/graphics.mjs';
 import { buildGuidelines } from './steps/guidelines.mjs';
+import { buildInterface } from './steps/interface.mjs';
+import { buildObjects } from './steps/objects.mjs';
 import { buildPatterns } from './steps/patterns.mjs';
 import { buildProducts } from './steps/products.mjs';
+import { buildSales } from './steps/sales.mjs';
 import { buildSocial } from './steps/social.mjs';
 import { buildTemplates } from './steps/templates.mjs';
 import { buildTokens } from './steps/tokens.mjs';
+import { buildVideo } from './steps/video.mjs';
 
 // The guidelines embed previews of the templates, deck, datasheets, and social kit, so those always run first.
 const STEPS = [
@@ -20,6 +29,14 @@ const STEPS = [
   ['deck', buildDeck],
   ['datasheets', buildDatasheets],
   ['social', buildSocial],
+  ['sales', buildSales],
+  ['graphics', buildGraphics],
+  ['campaign', buildCampaign],
+  ['events', buildEvents],
+  ['objects', buildObjects],
+  ['interface', buildInterface],
+  ['documents', buildDocuments],
+  ['video', buildVideo],
   ['guidelines', buildGuidelines],
 ];
 

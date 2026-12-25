@@ -1,0 +1,124 @@
+{
+  "group": "Events and workshops",
+  "intro": "Banners, posters, badges and certificates at real print size with 3 to 5 mm bleed. Colors are RGB, so ask the printer for a proof.",
+  "items": [
+    {
+      "title": "Roll-up banner",
+      "note": "850 × 2000 mm. The bottom 150 mm is plain because many stands hide it. Check the size with your supplier.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-rollup-banner-850x2000mm.pdf"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-rollup-banner-850x2000mm.png"
+      ]
+    },
+    {
+      "title": "Booth backdrop",
+      "note": "3000 × 2250 mm, all vector, so it prints sharp. Confirm the size with the organizer.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-booth-backdrop-3000x2250mm.pdf"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-booth-backdrop-3000x2250mm.png"
+      ]
+    },
+    {
+      "title": "Product posters",
+      "note": "A2. Lawin, Uwak and Keris.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-product-posters-a2.pdf"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-product-posters-a2-01.png",
+        "templates/events/previews/ixean-product-posters-a2-02.png",
+        "templates/events/previews/ixean-product-posters-a2-03.png"
+      ]
+    },
+    {
+      "title": "Event poster",
+      "note": "A2, with editable text.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-event-poster-a2.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/events/ixean-event-poster-a2.pptx"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-event-poster-a2.png"
+      ]
+    },
+    {
+      "title": "Table signs",
+      "note": "A5 landscape, one for each drone on the table.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-table-signs-a5.pdf"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-table-signs-a5-01.png",
+        "templates/events/previews/ixean-table-signs-a5-02.png",
+        "templates/events/previews/ixean-table-signs-a5-03.png"
+      ]
+    },
+    {
+      "title": "Badges",
+      "note": "90 × 130 mm: staff, speaker, participant and visitor.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-badges-90x130mm.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/events/ixean-badges-90x130mm.pptx"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-badges-90x130mm-01.png",
+        "templates/events/previews/ixean-badges-90x130mm-02.png",
+        "templates/events/previews/ixean-badges-90x130mm-03.png",
+        "templates/events/previews/ixean-badges-90x130mm-04.png"
+      ]
+    },
+    {
+      "title": "Certificates",
+      "note": "A4 landscape: workshop participation and speaker appreciation.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/events/ixean-certificates-a4.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/events/ixean-certificates-a4.pptx"
+        }
+      ],
+      "previews": [
+        "templates/events/previews/ixean-certificates-a4-01.png",
+        "templates/events/previews/ixean-certificates-a4-02.png"
+      ]
+    }
+  ]
+}

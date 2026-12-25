@@ -25,7 +25,9 @@ To get everything at once, download [ixean-brand-kit.zip](https://github.com/IXE
 
 ## Templates
 
-Everything is in `assets/templates/`. Replace the text in [square brackets]. For slides, letterhead, and business cards, install Anta, Geist, and IBM Plex Mono first (free from Google Fonts); without them the text falls back to a system font.
+The easiest way to browse and download everything is https://ixean-website.pages.dev/brand-kit. Each item there is labelled Ready, Template, Proposed, or Concept.
+
+The files are in `assets/templates/`. Replace the text in [square brackets]. For slides, letterhead, and business cards, install Anta, Geist, and IBM Plex Mono first (free from Google Fonts); without them the text falls back to a system font.
 
 | You need | File | Notes |
 | --- | --- | --- |

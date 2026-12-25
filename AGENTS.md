@@ -24,6 +24,8 @@ This folder is the public repository https://github.com/IXEAN-Solutions-Inc/ixea
 - Use the five graphic devices in `lib/kit.mjs` (node-and-trace label, cut-corner tag, two-tone headline, numbered rows, frame brackets). Do not add a sixth without asking.
 - Product and company copy lives in `scripts/brand-system/lib/content.mjs` and is quoted from ixean.tech. Do not write new claims, numbers, or product descriptions there: the website changes first.
 - The product lockups in `assets/products/` are proposed, not approved. Keep them labelled that way until the user says otherwise.
+- Mark every missing detail with `ph()` or `phBox()` from `lib/kit.mjs`: [square brackets] in the accent colour. Never fill a gap with an invented name, number, client, rating, or safety instruction.
+- Do not use studio shots from the website's videos. They carry an image tool's watermark (see `scripts/brand-system/source/footage/README.md`).
 - Do not invent positioning, taglines, or tone-of-voice copy. In `scripts/brand-system/lib/voice.mjs` every "write" example is a verbatim quote from ixean.tech; keep it that way.
 
 ## How the showcase is built

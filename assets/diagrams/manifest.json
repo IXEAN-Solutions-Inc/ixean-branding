@@ -1,0 +1,120 @@
+{
+  "group": "Diagrams",
+  "intro": "One consistent drawing style for how the systems work. The first four are drawn from the descriptions on the website, so an engineer should check them.",
+  "items": [
+    {
+      "title": "Lawin: how a search works",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-lawin-search-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-lawin-search-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-lawin-search-on-dark.png",
+        "diagrams/png/ixean-diagram-lawin-search-on-light.png"
+      ]
+    },
+    {
+      "title": "Uwak: two people, three angles",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-uwak-flank-watch-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-uwak-flank-watch-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-uwak-flank-watch-on-dark.png",
+        "diagrams/png/ixean-diagram-uwak-flank-watch-on-light.png"
+      ]
+    },
+    {
+      "title": "Keris: how an intercept works",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-keris-intercept-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-keris-intercept-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-keris-intercept-on-dark.png",
+        "diagrams/png/ixean-diagram-keris-intercept-on-light.png"
+      ]
+    },
+    {
+      "title": "Lawin: a corridor sweep",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-corridor-sweep-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-corridor-sweep-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-corridor-sweep-on-dark.png",
+        "diagrams/png/ixean-diagram-corridor-sweep-on-light.png"
+      ]
+    },
+    {
+      "title": "SIAS: AI on board",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-onboard-ai-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-onboard-ai-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-onboard-ai-on-dark.png",
+        "diagrams/png/ixean-diagram-onboard-ai-on-light.png"
+      ]
+    },
+    {
+      "title": "Which module runs on which drone",
+      "note": "",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG dark",
+          "path": "diagrams/svg/ixean-diagram-software-matrix-on-dark.svg"
+        },
+        {
+          "label": "SVG light",
+          "path": "diagrams/svg/ixean-diagram-software-matrix-on-light.svg"
+        }
+      ],
+      "previews": [
+        "diagrams/png/ixean-diagram-software-matrix-on-dark.png",
+        "diagrams/png/ixean-diagram-software-matrix-on-light.png"
+      ]
+    }
+  ]
+}
