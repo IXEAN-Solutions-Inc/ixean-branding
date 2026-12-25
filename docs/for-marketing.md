@@ -23,6 +23,27 @@ To get everything at once, download [ixean-brand-kit.zip](https://github.com/IXE
 | Email signature | PNG at 512 px, or the 320 px PNG in `assets/web/` | GIF (keep it short; some mail apps show only the first frame) |
 | Word, Google Docs | PNG at 1024 px | — |
 
+## Templates
+
+Everything is in `assets/templates/`. Replace the text in [square brackets]. For slides, letterhead, and business cards, install Anta, Geist, and IBM Plex Mono first (free from Google Fonts); without them the text falls back to a system font.
+
+| You need | File | Notes |
+| --- | --- | --- |
+| The company deck | `slides/ixean-company-deck.pdf` and `.pptx` | 16 finished slides: the problem, Lawin, Uwak, Keris, the software, industries, contact. Send the PDF. Edit the PPTX: the text is editable, the photographs and graphics are a background image on each slide. Slide images are in `slides/ixean-company-deck/`. |
+| A product datasheet | `datasheets/ixean-datasheet-lawin-a4.pdf`, `-uwak-`, `-keris-`, `-sias-software-` | One A4 page each, ready to send or print. |
+| A finished social post | `social/ixean-post-lawin-1080x1080.png` and `-1080x1350`, the same for `uwak` and `keris`; `ixean-post-autonomy-*`; `ixean-post-stat-*` | Product, statement, and number posts with the website's wording. Post as they are. |
+| A story | `social/ixean-story-hero-1080x1920.png` | Text is clear of the top and bottom interface areas. |
+| A profile banner or link image | `social/ixean-linkedin-cover-1584x396.png`, `ixean-x-header-1500x500.png`, `ixean-link-preview-1200x630.png` | With the headline and a product photograph. Plain logo banners are in `assets/social/`. |
+| A product name as a graphic | `../products/svg/ixean-lawin-on-dark.svg` and the other eight names | Proposed lockups, not yet approved. Ask before using them outside IXEAN. |
+| Your own presentation | `slides/ixean-presentation-template.pptx` | Five layouts: Title, Section, Content light, Content dark, Closing. Opens in PowerPoint and Keynote. For Google Slides, upload it to Drive and open it there. |
+| A letter | `letterhead/ixean-letterhead-a4.docx` or `-letter.docx` | Logo in the header at 55 mm. Fill in the footer line once and save your own copy. |
+| Business cards | `business-card/ixean-business-card-85x55mm-bleed3mm-rgb.pdf` | 85 × 55 mm with 3 mm bleed, front and back. It is RGB: ask the printer to convert to CMYK. Open in Illustrator or Affinity to set the name and details. |
+| An email signature | `email-signature/ixean-email-signature.html` | Follow the two steps in the comment at the top of the file. The logo loads from `www.ixean.tech/brand/`. |
+| A blank social frame | `social/ixean-post-square-1080x1080-*.png`, `ixean-post-portrait-1080x1350-*.png`, `ixean-story-1080x1920-*.png` | Brand background with the logo already placed. Add your text or image above the line. Dark and light. |
+| A video title card | `social/ixean-title-card-1920x1080-*.png` | Background for a title or end slate in a video editor. |
+| A video-call background | `social/ixean-video-call-background-1920x1080-*.png` | For Zoom, Teams, and Meet. The logo is top right, clear of your head. Your own preview may show it mirrored; other people see it the right way round. |
+| A plain brand background | `../patterns/ixean-circuit-background-on-*-3840x2160.png` | The circuit pattern with no logo. |
+
 ## Social media
 
 | Placement | File in `assets/social/` |

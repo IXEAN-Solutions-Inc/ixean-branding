@@ -1,0 +1,64 @@
+{
+  "theme": {
+    "dark": {
+      "$type": "color",
+      "bg": {
+        "$value": "#121212"
+      },
+      "text": {
+        "$value": "#F4F6F8"
+      },
+      "accent": {
+        "$value": "#00CFEF"
+      },
+      "text-muted": {
+        "$value": "rgba(244, 246, 248, 0.74)"
+      },
+      "text-faint": {
+        "$value": "rgba(244, 246, 248, 0.62)"
+      },
+      "line": {
+        "$value": "rgba(244, 246, 248, 0.1)"
+      },
+      "line-strong": {
+        "$value": "rgba(244, 246, 248, 0.22)"
+      },
+      "surface": {
+        "$value": "rgba(244, 246, 248, 0.04)"
+      },
+      "on-accent": {
+        "$value": "#121212"
+      }
+    },
+    "light": {
+      "$type": "color",
+      "bg": {
+        "$value": "#F4F6F8"
+      },
+      "text": {
+        "$value": "#121212"
+      },
+      "accent": {
+        "$value": "#1B5F6F"
+      },
+      "text-muted": {
+        "$value": "rgba(18, 18, 18, 0.74)"
+      },
+      "text-faint": {
+        "$value": "rgba(18, 18, 18, 0.62)"
+      },
+      "line": {
+        "$value": "rgba(18, 18, 18, 0.1)"
+      },
+      "line-strong": {
+        "$value": "rgba(18, 18, 18, 0.22)"
+      },
+      "surface": {
+        "$value": "rgba(18, 18, 18, 0.04)"
+      },
+      "on-accent": {
+        "$value": "#F4F6F8"
+      }
+    }
+  }
+}

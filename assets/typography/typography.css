@@ -1,0 +1,23 @@
+/* IXEAN typography, matching ixean.tech. Load Anta (400), Geist (400, 500) and IBM Plex Mono (500) yourself:
+   npm install @fontsource/anta @fontsource/geist @fontsource/ibm-plex-mono, or Google Fonts. */
+:root {
+  --ixean-font-display: Anta, Geist, Arial, sans-serif;
+  --ixean-font-sans: Geist, Inter, Arial, sans-serif;
+  --ixean-font-mono: 'IBM Plex Mono', 'JetBrains Mono', Menlo, monospace;
+  --ixean-type-display: 400 80px/0.92 var(--ixean-font-display);
+  --ixean-type-display-tracking: -0.04em;
+  --ixean-type-heading: 500 40px/1.05 var(--ixean-font-sans);
+  --ixean-type-heading-tracking: -0.025em;
+  --ixean-type-subheading: 500 22px/1.2 var(--ixean-font-sans);
+  --ixean-type-subheading-tracking: -0.018em;
+  --ixean-type-body: 400 16px/1.5 var(--ixean-font-sans);
+  --ixean-type-body-tracking: 0.01em;
+  --ixean-type-label: 500 12px/1.2 var(--ixean-font-mono);
+  --ixean-type-label-tracking: 0.0625em;
+}
+
+.ixean-display { font: var(--ixean-type-display); letter-spacing: var(--ixean-type-display-tracking); }
+.ixean-heading { font: var(--ixean-type-heading); letter-spacing: var(--ixean-type-heading-tracking); }
+.ixean-subheading { font: var(--ixean-type-subheading); letter-spacing: var(--ixean-type-subheading-tracking); }
+.ixean-body { font: var(--ixean-type-body); letter-spacing: var(--ixean-type-body-tracking); }
+.ixean-label { font: var(--ixean-type-label); letter-spacing: var(--ixean-type-label-tracking); text-transform: uppercase; }

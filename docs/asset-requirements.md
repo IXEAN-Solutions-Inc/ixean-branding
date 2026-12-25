@@ -1,6 +1,6 @@
 # Asset requirements checklist
 
-Every deliverable that the [asset standards](asset-standards.md) call for, and whether this repository has it. Last checked 2026-10-15.
+Every deliverable that the [asset standards](asset-standards.md) call for, and whether this repository has it. Last checked 2026-12-25.
 
 ✅ done · ⚠️ done with a limit · ⬜ open
 
@@ -26,6 +26,36 @@ Every deliverable that the [asset standards](asset-standards.md) call for, and w
 | Pantone spot colours | ⬜ Must be matched against a physical Pantone guide. Not guessed. | — |
 | Design tokens: CSS, SCSS, JSON (W3C format), Tailwind | ✅ | `assets/colors/` |
 | Adobe swatch file | ✅ `.ase`, RGB. Not yet opened in an Adobe app to confirm. | `assets/colors/palette.ase` |
+
+## Brand system
+
+| Requirement | Status | Where |
+| --- | --- | --- |
+| Contrast ratio for every colour pairing | ✅ computed with the WCAG 2.2 formula and re-checked by `scripts/brand-system/verify.mjs` | [brand-guidelines.md](brand-guidelines.md#colour) |
+| Typeface and type scale | ✅ Anta, Geist, and IBM Plex Mono with the sizes ixean.tech uses, five styles, as CSS and W3C tokens | `assets/typography/` |
+| UI theme tokens, dark and light | ✅ built only from the four colours and opacity steps; every text token passes AA | `assets/ui/` |
+| Supporting graphic: circuit pattern | ✅ seamless SVG tiles, 3840×2160 backgrounds, trace rule, dark and light | `assets/patterns/` |
+| Voice and messaging | ⚠️ Draft. Four principles with examples quoted from the ixean.tech home page. Not yet approved by IXEAN. No positioning statement or boilerplate. | [brand-guidelines.md](brand-guidelines.md#voice) |
+| Website follows the four-colour rule | ⬜ ixean.tech also uses `#08788E`, a grey `rgb(88 96 102)`, lifted surfaces, and status colours that are not in the palette. Either add them to the palette or change the site. Needs a decision from IXEAN. | — |
+| Graphic devices | ✅ five devices from ixean.tech, defined in the guidelines and built as reusable HTML and CSS | `scripts/brand-system/lib/kit.mjs` |
+| Photography style | ✅ monochrome with cyan frame brackets. ⚠️ Source photographs are copied from ixean.tech, at most 2,534 px wide. A shoot is needed for print. | [brand-guidelines.md](brand-guidelines.md#photography) |
+| Product naming and lockups | ⚠️ Naming rules written. Lockups for nine names are proposed, not approved by IXEAN. | `assets/products/` |
+| Brand review | ✅ twelve findings with proposals. Most need a decision from IXEAN. | [brand-review.md](brand-review.md) |
+| Iconography | ⬜ Not defined | — |
+| Interface palette for product software (warning, alert, success) | ⬜ Not defined. See the review, item 5. | — |
+
+## Templates
+
+| Requirement | Status | Where |
+| --- | --- | --- |
+| Company deck, 16 slides | ⚠️ PDF and PPTX with website copy and photographs. PPTX text is editable over a background image per slide. Checked in LibreOffice with the brand fonts installed, not yet in PowerPoint, Keynote, or Google Slides. | `assets/templates/slides/` |
+| Datasheets: Lawin, Uwak, Keris, SIAS software | ✅ one A4 page each, PDF, RGB | `assets/templates/datasheets/` |
+| Social kit: product, statement, and number posts, story, banners | ✅ 15 images | `assets/templates/social/` |
+| Blank slide template | ⚠️ PPTX with five layouts. Rendered and checked in LibreOffice only, not yet opened in PowerPoint, Keynote, or Google Slides. Fonts are named, not embedded. | `assets/templates/slides/` |
+| Letterhead, A4 and US Letter | ⚠️ DOCX. Checked in LibreOffice only. The address and phone are placeholders. | `assets/templates/letterhead/` |
+| Business card, 85×55 mm, 3 mm bleed | ⚠️ Vector PDF in RGB, not CMYK. No Pantone. Proof with the printer. | `assets/templates/business-card/` |
+| Email signature | ⚠️ Table-based HTML. Not yet tested in Outlook, Gmail, or Apple Mail. The logo loads from `www.ixean.tech/brand/`; that path was confirmed on the preview host only. | `assets/templates/email-signature/` |
+| Social frames: square, portrait, story, title card, video-call background | ✅ dark and light, logo with at least 1R clear space | `assets/templates/social/` |
 
 ## Web
 
@@ -84,4 +114,5 @@ Every deliverable that the [asset standards](asset-standards.md) call for, and w
 | Clear space, minimum sizes, misuse rules | ✅ | [brand-guidelines.md](brand-guidelines.md) |
 | Which file to use in which tool | ✅ | [for-marketing.md](for-marketing.md) |
 | Sizes, tokens, and code snippets for developers | ✅ | [for-developers.md](for-developers.md) |
-| Guidelines as a PDF for vendors | ⬜ Export `brand-guidelines.md` to PDF when a vendor asks for one. | — |
+| Guidelines as a PDF for vendors | ✅ A4 landscape, 11 pages, vector logos, fonts embedded. Minimum sizes are true to scale when printed at 100%. | `assets/guidelines/ixean-brand-guidelines.pdf` |
+| Usage terms for third parties (who may use the logo, and how to ask) | ⬜ The repository is public but has no licence or trademark notice. Needs a decision from IXEAN. | — |

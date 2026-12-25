@@ -25,6 +25,57 @@ Ready-made files in `assets/colors/`:
 module.exports = { presets: [require("./tailwind.preset.js")] };
 ```
 
+## Typography
+
+The same typefaces as the website: Anta for the display headline, Geist for headings and text, IBM Plex Mono for labels and data. Load the fonts yourself, then use the tokens in `assets/typography/`:
+
+```bash
+npm install @fontsource/anta @fontsource/geist @fontsource/ibm-plex-mono
+```
+
+```css
+@import "@fontsource/anta/400.css";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./typography.css";
+```
+
+`typography.css` defines `--ixean-font-display`, `--ixean-font-sans`, `--ixean-font-mono`, a `--ixean-type-*` shorthand per style, and the classes `.ixean-display`, `.ixean-heading`, `.ixean-subheading`, `.ixean-body`, `.ixean-label`. `typography.tokens.json` holds the same scale in the W3C Design Tokens format.
+
+Never render the name as live text in place of the logo. Use the SVG.
+
+## UI theme
+
+`assets/ui/theme.css` turns the four colours into a dark theme (default) and a light theme. Every softer tone is the text colour at a fixed opacity, so no fifth colour is needed.
+
+```html
+<body>                                  <!-- dark -->
+  <section data-ixean-theme="light">    <!-- light island -->
+```
+
+| Token | Use | Contrast on background (dark / light) |
+| --- | --- | --- |
+| `--ixean-bg`, `--ixean-text` | Page background and main text | 17.2:1 / 17.2:1 |
+| `--ixean-accent` | Links, labels, focus rings, primary buttons | 9.9:1 / 6.6:1 |
+| `--ixean-on-accent` | Text on an accent-filled button | 9.9:1 / 6.6:1 |
+| `--ixean-text-muted` | Secondary text | 9.7:1 / 7.7:1 |
+| `--ixean-text-faint` | Captions, placeholders. The lowest opacity allowed for text. | 7.0:1 / 5.0:1 |
+| `--ixean-line`, `--ixean-line-strong` | Borders and dividers | not for text |
+| `--ixean-surface` | Raised panels | not for text |
+
+`node scripts/brand-system/verify.mjs` re-measures these ratios on every build.
+
+## Circuit pattern
+
+`assets/patterns/ixean-circuit-tile-on-dark.svg` and `-on-light.svg` are seamless 480 px tiles with the line opacity already set.
+
+```css
+.hero { background: var(--ixean-bg) url("/brand/ixean-circuit-tile-on-dark.svg") 0 0 / 480px; }
+```
+
+Keep the pattern out of the logo's clear space and away from body text. Rules: [brand-guidelines.md](brand-guidelines.md#the-circuit-pattern).
+
 ## Logo in a page
 
 Prefer SVG. It is the smallest file and stays sharp at every size. Raster fallbacks are in `assets/web/` at 320, 640 and 1280 px wide (1×, 2× and 4× of a 320 px slot), as AVIF, WebP, and PNG.
