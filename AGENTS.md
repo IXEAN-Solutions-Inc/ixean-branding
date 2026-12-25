@@ -20,6 +20,10 @@ This folder is the public repository https://github.com/IXEAN-Solutions-Inc/ixea
 - Softer tones (muted text, borders, surfaces) are the theme's text colour at an opacity step from `scripts/brand-system/steps/tokens.mjs`. Never add a fifth colour. Text never goes below 62% opacity.
 - Typography matches ixean.tech: Anta (one display headline per page), Geist (headings and text), IBM Plex Mono (uppercase labels). If the website changes its typefaces, change `scripts/brand-system/lib/brand.mjs` and `steps/tokens.mjs` to match. Never typeset "IXEAN" or the tagline as live text in place of the logo.
 - The circuit pattern (`scripts/brand-system/lib/circuit.mjs`) is supporting texture, not a logo. Keep it out of the logo's 1R clear space, and end it at a straight edge instead of cutting a hole around the logo.
+- Photographs are always monochrome (`photo()` in `scripts/brand-system/lib/kit.mjs`). The only colour on a photograph is electric cyan, as frame brackets or a caption. Show a studio photograph whole: never crop into the airframe.
+- Use the five graphic devices in `lib/kit.mjs` (node-and-trace label, cut-corner tag, two-tone headline, numbered rows, frame brackets). Do not add a sixth without asking.
+- Product and company copy lives in `scripts/brand-system/lib/content.mjs` and is quoted from ixean.tech. Do not write new claims, numbers, or product descriptions there: the website changes first.
+- The product lockups in `assets/products/` are proposed, not approved. Keep them labelled that way until the user says otherwise.
 - Do not invent positioning, taglines, or tone-of-voice copy. In `scripts/brand-system/lib/voice.mjs` every "write" example is a verbatim quote from ixean.tech; keep it that way.
 
 ## How the showcase is built
@@ -56,8 +60,8 @@ Report what was checked by eye and what was measured. Do not call a frame "pixel
 Guidelines, tokens, pattern, and templates come from `scripts/brand-system/` (see its README). After a change:
 
 1. Run `node scripts/brand-system/build.mjs` and `node scripts/brand-system/verify.mjs`.
-2. Read every changed PNG in `assets/guidelines/pages/` and `assets/templates/` by eye. Check for clipped logos, overflowing grids, and pattern lines entering a logo's clear space.
-3. For the PPTX and DOCX, convert to PDF with `soffice --headless --convert-to pdf` and look at the pages. A valid zip is not proof that the file renders.
+2. Read every changed PNG in `assets/guidelines/pages/` and `assets/templates/` (slides, datasheets, social) by eye. Check for clipped logos, overflowing grids, and pattern lines entering a logo's clear space.
+3. For the PPTX and DOCX, install the brand fonts first if you can (convert the `@fontsource` woff2 files to TTF in `~/.fonts`), then convert to PDF with `soffice --headless --convert-to pdf` and look at the pages. A valid zip is not proof that the file renders.
 4. If a page was added or removed, update the image links in `docs/brand-guidelines.md`.
 
 ## Deploying

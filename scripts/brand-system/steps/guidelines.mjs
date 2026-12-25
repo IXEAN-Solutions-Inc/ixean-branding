@@ -5,10 +5,13 @@ import { ASSETS, COLORS, FONTS, SWATCHES, THEMES, contrast, fontFaceCss, grade, 
 import { LINE_OPACITY, fieldSvg, traceRuleSvg } from '../lib/circuit.mjs';
 import { ALPHA, TYPE } from './tokens.mjs';
 import { VOICE } from '../lib/voice.mjs';
+import { APPLICATIONS, PLATFORMS, SIAS, SOFTWARE } from '../lib/content.mjs';
+import { KIT_CSS, eyebrow, imagery, photo, rows, tag } from '../lib/kit.mjs';
+import { PRODUCT_NAMES, lockupSvg } from './products.mjs';
 
 const DIR = join(ASSETS, 'guidelines');
 const PAGE = { width: 1123, height: 794 }; // A4 landscape at 96 px per inch
-const VERSION = '1.1';
+const VERSION = '2.0';
 
 const png64 = (data) => `data:image/png;base64,${data.toString('base64')}`;
 const poster = (name) => png64(readFileSync(join(ASSETS, 'motion', 'poster', name)));
@@ -28,21 +31,19 @@ const CSS = `
 html,body{margin:0;padding:0;background:${COLORS.white}}
 body{font:400 13px/1.5 ${FONTS.sans};letter-spacing:0.01em;color:${COLORS.obsidian};-webkit-font-smoothing:antialiased}
 svg{display:block}
-.page{width:${PAGE.width}px;height:${PAGE.height}px;position:relative;overflow:hidden;page-break-after:always;padding:56px 56px 64px;background:${COLORS.white};color:${COLORS.obsidian};--fg:18,18,18;--accent:${COLORS.deepCyan}}
-.page.dark{background:${COLORS.obsidian};color:${COLORS.white};--fg:244,246,248;--accent:${COLORS.electricCyan}}
+.page{width:${PAGE.width}px;height:${PAGE.height}px;page-break-after:always;padding:52px 56px 64px;--u:1.55px;font:400 13px/1.5 ${FONTS.sans}}
 .mono{font:500 10px/1.3 ${FONTS.mono};letter-spacing:0.0625em;text-transform:uppercase}
-.eyebrow{color:var(--accent);margin:0 0 14px}
 h1{font:400 60px/0.92 ${FONTS.display};letter-spacing:-0.04em;margin:0}
-h2{font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-0.025em;margin:0 0 12px}
+h2{font-weight:500;font-size:40px;line-height:1.02;letter-spacing:-0.035em;margin:0 0 12px}
 h3{font-weight:500;font-size:14px;letter-spacing:-0.01em;margin:0 0 3px}
 p{margin:0}
-.lede{max-width:74ch;color:rgba(var(--fg),${ALPHA.muted});margin-bottom:26px}
+.lede{max-width:78ch;color:rgba(var(--fg),${ALPHA.muted});margin-bottom:24px}
 .muted{color:rgba(var(--fg),${ALPHA.muted})}
 .foot{position:absolute;left:56px;right:56px;bottom:26px;display:flex;justify-content:space-between;color:rgba(var(--fg),${ALPHA.faint})}
 .grid{display:grid;gap:14px}
 .grid>*{min-width:0}
 .panel{border:1px solid rgba(var(--fg),${ALPHA.line});display:flex;align-items:center;justify-content:center;position:relative}
-.panel.dark{background:${COLORS.obsidian};border-color:${COLORS.obsidian}}
+.panel.dark{border-color:${COLORS.obsidian}}
 .panel.light{background:${COLORS.white}}
 .cap{margin-top:8px}
 .cap p{color:rgba(var(--fg),${ALPHA.muted});font-size:11.5px;line-height:1.4}
@@ -58,21 +59,114 @@ const NO_BADGE = `<svg class="no" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8
 
 function page(id, number, section, body, { dark = false } = {}) {
   return (
-    `<section class="page${dark ? ' dark' : ''}" id="${id}">${body}` +
+    `<section class="page k ${dark ? 'dark' : 'light'}" id="${id}">${body}` +
     `<div class="foot mono"><span>IXEAN · Brand guidelines ${VERSION}</span><span>${section} · ${String(number).padStart(2, '0')}</span></div></section>`
   );
 }
 
-const head = (eyebrow, title, lede) => `<p class="mono eyebrow">${eyebrow}</p><h2>${title}</h2><p class="lede">${lede}</p>`;
+const head = (label, title, lede) => `${eyebrow(label)}<h2 style="margin-top:16px">${title}</h2><p class="lede">${lede}</p>`;
 
 function cover() {
+  const split = 600;
   return (
-    `<section class="page dark" id="cover" style="padding:0">` +
-    `<div style="position:absolute;left:640px;top:0;border-left:1px solid rgba(244,246,248,${LINE_OPACITY})">${fieldSvg('dark', PAGE.width - 640, PAGE.height, { scale: 1.2 })}</div>` +
-    `<div style="position:absolute;left:0;top:0;bottom:0;width:640px;padding:112px;display:flex;flex-direction:column;justify-content:space-between">` +
-    `${logoTag('horizontal-color-on-dark', { width: 330 })}` +
-    `<div><p class="mono eyebrow">Version ${VERSION}</p><h1>Brand guidelines</h1>` +
-    `<p class="muted" style="margin-top:22px;max-width:44ch">How to use the IXEAN logo, colours, typography, circuit pattern, motion, and templates.</p></div></div></section>`
+    `<section class="page k dark" id="cover" style="padding:0">` +
+    photo('uwak-studio', { night: true, style: `position:absolute;left:${split}px;top:0;width:${PAGE.width - split}px;height:${PAGE.height}px`, hud: `Brand guidelines ${VERSION}`, pos: '50% 60%' }) +
+    `<div style="position:absolute;left:0;top:0;bottom:0;width:${split}px;padding:72px 64px;display:flex;flex-direction:column;justify-content:space-between">` +
+    `${logoTag('horizontal-color-on-dark', { width: 300 })}` +
+    `<div>${eyebrow(`Version ${VERSION}`)}<h1 style="margin-top:22px;font-size:84px">Brand guidelines</h1>` +
+    `<p class="muted" style="margin-top:26px;max-width:40ch;font-size:14px">Logo, colour, typography, graphic devices, photography, products, voice, motion, and the finished layouts built from them.</p></div></div></section>`
+  );
+}
+
+// The whole system on one page.
+function glance(n) {
+  const tile = (label, body, extra = '') => `<div class="panel dark" style="height:252px;${extra}">${body}<span class="mono" style="position:absolute;left:14px;top:12px;color:rgba(244,246,248,${ALPHA.faint})">${label}</span></div>`;
+  const bars = SWATCHES.map((s) => `<div style="flex:1;background:${s.hex}"></div>`).join('');
+  return (
+    head(`${n} · The brand`, 'The system on one page', 'One mark, four colours, three typefaces, a small set of graphic devices, and monochrome photography. Everything IXEAN publishes is built from these parts.') +
+    `<div class="grid" style="grid-template-columns:repeat(3,1fr)">` +
+    tile('Logo', logoTag('horizontal-color-on-dark', { width: 220 })) +
+    tile('Colour', `<div style="position:absolute;inset:0;display:flex;flex-direction:column">${bars}</div>`) +
+    tile('Type', `<div style="text-align:left;width:100%;padding:0 22px"><p style="font:400 46px/1 ${FONTS.display};letter-spacing:-0.04em">Anta</p><p style="font:500 30px/1.2 ${FONTS.sans};letter-spacing:-0.03em;margin-top:8px">Geist</p><p class="mono" style="font-size:13px;margin-top:10px">IBM Plex Mono</p></div>`) +
+    tile('Devices', `<div style="text-align:left;width:100%;padding:28px 22px 0;--u:1.5px">${eyebrow('Node and trace')}<div style="margin:16px 0">${tag('Cut-corner tag')}</div>${rows([['Rows', 'Numbered, hairline']], { end: true, attrs: 'style="--lw:70px"' })}</div>`) +
+    tile('', photo('lawin-aerial-town', { style: 'position:absolute;inset:0', hud: 'Photography' }), 'overflow:hidden') +
+    tile('Pattern', `<div style="position:absolute;inset:0">${fieldSvg('dark', 330, 252, { scale: 0.5 })}</div>`, 'overflow:hidden') +
+    `</div>`
+  );
+}
+
+function devices(n) {
+  const cell = (title, note, body, theme = 'light') =>
+    `<div><div class="panel ${theme}" style="height:170px;padding:0 26px;justify-content:flex-start;--u:1.7px">${body}</div><div class="cap"><h3>${title}</h3><p>${note}</p></div></div>`;
+  return (
+    head(`${n} · Graphic language`, 'Five devices', 'The same devices as ixean.tech. They come from the mark: its ring nodes, its straight traces, and its cut 45-degree corners. Use them as drawn here; do not invent new ones.') +
+    `<div class="grid" style="grid-template-columns:repeat(3,1fr);row-gap:22px">` +
+    cell('1 · Node and trace', 'Opens every label and section. Accent colour, hairline weight, ring left.', eyebrow('Robotic platforms'), 'dark') +
+    cell('2 · Cut-corner tag', 'The one call to action per layout. Accent fill, 45-degree cut at bottom right.', tag('Request briefing'), 'dark') +
+    cell('3 · Two-tone headline', 'The key clause at full strength, the rest at 62%. Never a second colour.', `<p style="font:500 27px/1.04 ${FONTS.sans};letter-spacing:-0.035em;text-align:left">The AI runs on the drone. <span class="dim">Jam the signal and the mission carries on.</span></p>`) +
+    cell('4 · Numbered rows', 'Specifications and lists: number, mono label, value, hairline between rows.', `<div style="width:100%;text-align:left">${rows([['Built for', 'Defense search and tracking'], ['Software', 'SIAS'], ['Speed', '40+ FPS']], { end: true, attrs: 'style="--lw:78px"' })}</div>`) +
+    cell('5 · Frame brackets', 'Corner brackets and a mono caption on photographs. Electric cyan only.', photo('lawin-swarm-field', { style: 'position:absolute;inset:0', hud: 'Lawin' })) +
+    cell('Supporting · Circuit pattern', 'Quiet background texture. Ends at a straight edge, never inside the logo’s clear space.', `<div style="position:absolute;inset:0">${fieldSvg('dark', 330, 170, { scale: 0.42 })}</div>`, 'dark') +
+    `</div>`
+  );
+}
+
+function imageryPage(n) {
+  const shot = (name, title, note, options = {}, badge = '') =>
+    `<div><div style="position:relative">${photo(name, { style: 'aspect-ratio:4/3', ...options })}${badge}</div><div class="cap"><h3>${title}</h3><p>${note}</p></div></div>`;
+  const colour = `<div><div style="position:relative;aspect-ratio:4/3;overflow:hidden"><img src="${imagery('lawin-solar')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="">${NO_BADGE}</div><div class="cap"><h3>Not in colour</h3><p>Camera overlays and thermal palettes bring in colours outside the palette.</p></div></div>`;
+  return (
+    head(`${n} · Photography`, 'Monochrome, with one accent', 'Every photograph is shown in black and white. The only colour on a photograph is electric cyan, added as frame brackets or a caption. This keeps the four-colour palette intact even when the source is a thermal or detection view.') +
+    `<div class="grid" style="grid-template-columns:repeat(4,1fr)">` +
+    shot('lawin-studio', 'Studio', 'The product whole, on a light ground. Never crop into the airframe.', { hud: 'Lawin' }) +
+    shot('lawin-aerial-town', 'Field', 'What the drone sees. Monochrome, with brackets.', { hud: 'Mata' }) +
+    shot('uwak-studio', 'Night', 'Darkened to about half brightness when text sits on top.', { night: true }) +
+    colour +
+    `</div>` +
+    `<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:20px;font-size:12px">` +
+    `<div><h3>Choose</h3><p class="muted">Real hardware and real camera views. Plain grounds. One subject per frame.</p></div>` +
+    `<div><h3>Avoid</h3><p class="muted">Stock drone imagery, renders passed off as photographs, colour grading, logos placed on busy areas.</p></div>` +
+    `<div><h3>Sources</h3><p class="muted">The current set comes from ixean.tech and is at most 2,534 px wide: fine for screens and A4, not for large print.</p></div></div>`
+  );
+}
+
+function productsPage(n) {
+  const tier = (title, items, note) =>
+    `<div><p class="mono muted" style="margin-bottom:10px">${title}</p>` +
+    items.map((item) => `<div style="border-top:1px solid rgba(18,18,18,${ALPHA.lineStrong});padding:7px 0"><h3 style="font-size:17px;letter-spacing:-0.025em">${item.name}</h3><p class="muted" style="font-size:11px">${item.kind || item.tags}</p></div>`).join('') +
+    `<p class="muted" style="font-size:11px;margin-top:8px">${note}</p></div>`;
+  const marks = PRODUCT_NAMES.map(({ name }) => `<div style="display:flex;align-items:center;height:56px">${lockupSvg(name, 'dark').replace('<svg ', '<svg height="27" ')}</div>`).join('');
+  return (
+    head(`${n} · Products`, 'One company, three tiers of names', 'Products are named in Filipino and always belong to IXEAN. In text, write the company name once, then the product name alone: “IXEAN Lawin”, then “Lawin”. Capitalise product names; never set them in capitals or in Anta.') +
+    `<div class="grid" style="grid-template-columns:1fr 1fr 1fr 1.7fr;column-gap:24px">` +
+    tier('Platforms', PLATFORMS, 'The drones.') +
+    tier(`Software · ${SIAS.name}`, SOFTWARE.map((s) => ({ name: `${s.name} · “${s.meaning}”`, kind: s.kind })), `${SIAS.name}: ${SIAS.long}, the system every drone runs.`) +
+    tier('Applications', APPLICATIONS, 'A platform name plus a plain English word.') +
+    `<div><p class="mono muted" style="margin-bottom:10px">Product lockups · proposed</p><div class="panel dark" style="display:grid;grid-template-columns:1fr 1fr;padding:14px 22px;justify-items:start">${marks}</div>` +
+    `<p class="muted" style="font-size:11px;margin-top:8px">Mark, hairline, name in Geist Medium at 40% of the mark’s height. For product pages, datasheets, and hardware labels. Files: assets/products/. Not yet approved.</p></div>` +
+    `</div>` +
+    ''
+  );
+}
+
+function layoutsDeck(n, previews) {
+  const picks = [0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 12, 15];
+  const shots = picks.map((index) => `<img src="${png64(previews.deck[index])}" alt="" style="width:100%;display:block;box-shadow:0 0 0 1px rgba(244,246,248,${ALPHA.line})">`).join('');
+  return (
+    head(`${n} · Layouts`, 'Company deck', '16 slides built from the devices in this book, with the copy and photographs of ixean.tech. PDF for sending, PowerPoint for editing: assets/templates/slides/.') +
+    `<div class="grid" style="grid-template-columns:repeat(4,1fr)">${shots}</div>`
+  );
+}
+
+function layoutsPrint(n, previews) {
+  const img = (data, style = '') => `<img src="${png64(data)}" alt="" style="display:block;height:100%;box-shadow:0 0 0 1px rgba(18,18,18,${ALPHA.line});${style}">`;
+  return (
+    head(`${n} · Layouts`, 'Datasheets and social', 'One-page A4 datasheets for Lawin, Uwak, Keris, and the software stack. Finished posts and profile banners in the sizes each platform asks for.') +
+    `<div style="display:flex;gap:14px;height:400px">` +
+    img(previews.datasheets.lawin) + img(previews.datasheets['sias-software']) +
+    `<div style="display:grid;grid-template-columns:193px 193px;grid-template-rows:193px 193px;gap:14px">` +
+    ['post-uwak-1080x1080', 'post-autonomy-light-1080x1080', 'post-stat-mata-1080x1080', 'post-keris-1080x1080'].map((key) => img(previews.posts[key], 'width:100%')).join('') +
+    `</div></div>`
   );
 }
 
@@ -258,7 +352,7 @@ function applications(n, previews) {
   const shot = (data, title, note, style = '') =>
     `<div><div class="panel light" style="height:250px;padding:16px;background:rgba(18,18,18,${ALPHA.surface})"><img src="${png64(data)}" alt="" style="max-width:100%;max-height:100%;display:block;box-shadow:0 0 0 1px rgba(18,18,18,${ALPHA.line});${style}"></div><div class="cap"><h3>${title}</h3><p>${note}</p></div></div>`;
   return (
-    head(`${n} · Applications`, 'Templates', 'Start from a template in assets/templates/ instead of building from scratch. Replace the text in [square brackets].') +
+    head(`${n} · Layouts`, 'Stationery and frames', 'Start from a template in assets/templates/ instead of building from scratch. Replace the text in [square brackets].') +
     `<div class="grid" style="grid-template-columns:repeat(4,1fr)">` +
     shot(previews.cardFront, 'Business card', '85 × 55 mm with 3 mm bleed. PDF.') +
     shot(previews.cardBack, 'Business card, back', 'Name, title, and contact lines.') +
@@ -273,16 +367,22 @@ function applications(n, previews) {
 
 export async function buildGuidelines(ctx) {
   const list = [
+    ['glance', 'The brand', glance, { dark: true }],
     ['lockups', 'Logo', lockups],
     ['variants', 'Logo', variants],
     ['clear-space', 'Logo', clearSpace],
     ['misuse', 'Logo', misuse],
     ['colour', 'Colour', colours],
     ['typography', 'Typography', typography],
+    ['devices', 'Graphic language', devices],
     ['pattern', 'Graphic language', pattern],
+    ['photography', 'Photography', imageryPage],
+    ['products', 'Products', productsPage],
     ...(VOICE ? [['voice', 'Voice', voice]] : []),
     ['motion', 'Motion', motion, { dark: true }],
-    ['applications', 'Applications', (n) => applications(n, ctx.previews)],
+    ['layouts-deck', 'Layouts', (n) => layoutsDeck(n, ctx.previews), { dark: true }],
+    ['layouts-print', 'Layouts', (n) => layoutsPrint(n, ctx.previews)],
+    ['applications', 'Layouts', (n) => applications(n, ctx.previews)],
   ];
   // Sections are numbered in order of first appearance, so leaving a page out never leaves a gap.
   const sections = [...new Set(list.map(([, section]) => section))];
@@ -291,7 +391,7 @@ export async function buildGuidelines(ctx) {
     return [id, `${n} ${section}`, render(n), options];
   });
   const body = cover() + pages.map(([id, section, content, options], index) => page(id, index + 2, section, content, options)).join('');
-  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>IXEAN brand guidelines ${VERSION}</title><style>${fontFaceCss()}${CSS}</style><body>${body}</body></html>`;
+  const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>IXEAN brand guidelines ${VERSION}</title><style>${fontFaceCss()}${KIT_CSS}${CSS}</style><body>${body}</body></html>`;
 
   writeOut(join(DIR, 'ixean-brand-guidelines.pdf'), await ctx.renderer.pdf(html));
   const shots = await ctx.renderer.elements(html, '.page', { width: PAGE.width, height: PAGE.height }, 2);

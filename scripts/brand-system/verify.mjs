@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { ASSETS, COLORS, ROOT, THEMES, contrast, ratioText, rgbOf } from './lib/brand.mjs';
 import { ALPHA } from './steps/tokens.mjs';
 
-const FOLDERS = ['guidelines', 'patterns', 'typography', 'ui', 'templates'];
+const FOLDERS = ['guidelines', 'patterns', 'typography', 'ui', 'templates', 'products'];
 const TEXT_TYPES = /\.(svg|css|json|html)$/;
 const BRAND = new Set(Object.values(COLORS).map((hex) => hex.toUpperCase()));
 const failures = [];
@@ -51,6 +51,13 @@ const guidelinePdf = join(ASSETS, 'guidelines', 'ixean-brand-guidelines.pdf');
 if (pageCount(guidelinePdf) !== guidelinePages) fail(`${name(guidelinePdf)}: ${pageCount(guidelinePdf)} pages, ${guidelinePages} page images`);
 const cardPdf = join(ASSETS, 'templates', 'business-card', 'ixean-business-card-85x55mm-bleed3mm-rgb.pdf');
 if (pageCount(cardPdf) !== 2) fail(`${name(cardPdf)}: ${pageCount(cardPdf)} pages, expected 2`);
+
+const deckPdf = join(ASSETS, 'templates', 'slides', 'ixean-company-deck.pdf');
+const deckSlides = readdirSync(join(ASSETS, 'templates', 'slides', 'ixean-company-deck')).length;
+if (pageCount(deckPdf) !== deckSlides) fail(`${name(deckPdf)}: ${pageCount(deckPdf)} pages, ${deckSlides} slide images`);
+for (const path of files.filter((file) => /datasheets[\\/].*\.pdf$/.test(file))) {
+  if (pageCount(path) !== 1) fail(`${name(path)}: ${pageCount(path)} pages, expected 1`);
+}
 
 // 4. Contrast of every text token on its theme background (WCAG 2.2 AA body text: 4.5:1).
 const toHex = (channels) => `#${channels.map((value) => Math.round(value).toString(16).padStart(2, '0')).join('')}`;

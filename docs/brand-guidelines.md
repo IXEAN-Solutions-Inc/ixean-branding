@@ -4,6 +4,12 @@ How to use the IXEAN logo, colours, typography, circuit pattern, voice, and moti
 
 The same guidelines as a PDF for vendors and partners: [ixean-brand-guidelines.pdf](../assets/guidelines/ixean-brand-guidelines.pdf).
 
+## The system on one page
+
+![Logo, colour, type, devices, photography, and pattern on one page](../assets/guidelines/pages/glance.png)
+
+One mark, four colours, three typefaces, five graphic devices, and monochrome photography. Everything IXEAN publishes is built from these parts. An outside review of what works and what is still open is in [brand-review.md](brand-review.md).
+
 ## The lockups
 
 ![The five IXEAN lockups on light and dark backgrounds](../assets/guidelines/pages/lockups.png)
@@ -113,6 +119,22 @@ The typefaces and sizes are the ones [ixean.tech](https://www.ixean.tech) uses.
 
 Tokens: [`assets/typography/`](../assets/typography/typography.css).
 
+## Graphic devices
+
+![The five graphic devices and the circuit pattern](../assets/guidelines/pages/devices.png)
+
+The same devices as ixean.tech. They come from the mark: its ring nodes, its straight traces, and its 45-degree corners. Use them as drawn; do not invent new ones.
+
+| Device | Use | Rule |
+| --- | --- | --- |
+| Node and trace | Opens every label and section | Accent colour, hairline weight, ring on the left |
+| Cut-corner tag | The one call to action in a layout | Accent fill, 45-degree cut at bottom right, mono uppercase text |
+| Two-tone headline | Headlines with two clauses | Key clause at full strength, the rest at 62% opacity. Never a second colour |
+| Numbered rows | Specifications and lists | Number, mono label, value, hairline between rows |
+| Frame brackets | On photographs | Four corner brackets and a mono caption, electric cyan only |
+
+For developers and designers building new layouts, the devices are HTML and CSS in `scripts/brand-system/lib/kit.mjs`.
+
 ## The circuit pattern
 
 ![The circuit pattern on dark and light, and the trace rule](../assets/guidelines/pages/pattern.png)
@@ -126,6 +148,32 @@ A supporting texture built from the logic of the mark: ring nodes, straight trac
 - Do not put body text on top of a dense area.
 - Do not redraw it with rounded corners or angles other than 45 and 90 degrees.
 - The trace rule (`ixean-trace-rule-*.svg`) is a divider in the same style: node, trace, one 45-degree step.
+
+## Photography
+
+![Studio, field, and night treatments, and a colour photograph marked as not allowed](../assets/guidelines/pages/photography.png)
+
+Every photograph is shown in black and white. The only colour on a photograph is electric cyan, added as frame brackets or a caption. This keeps the palette at four colours even when the source is a thermal or detection view.
+
+- **Studio:** the product whole, on a light ground. Never crop into the airframe.
+- **Field:** what the drone sees, in monochrome, with brackets.
+- **Night:** darkened to about half brightness when text sits on top.
+- Use real hardware and real camera views. Avoid stock drone imagery, colour grading, and renders passed off as photographs.
+- The current photographs come from ixean.tech and are at most 2,534 px wide: enough for screens and A4, not for large print. See [brand-review.md](brand-review.md#6-photography-is-the-weakest-asset).
+
+## Products
+
+![The three tiers of product names and the proposed product lockups](../assets/guidelines/pages/products.png)
+
+| Tier | Names |
+| --- | --- |
+| Platforms (the drones) | Lawin, Uwak, Keris |
+| Software (SIAS, Swarm Integrated Autonomous Systems) | Mata ("eye"), Landas ("pathway"), Diwa ("mind") |
+| Applications | Lawin Urban, Lawin Solar |
+
+- In text, write the company name once, then the product name alone: "IXEAN Lawin", then "Lawin".
+- Capitalise product names. Never set them in all capitals or in Anta. Write IXEAN and SIAS in capitals.
+- **Product lockups (proposed, not yet approved):** the mark, a hairline, and the name outlined from Geist Medium, in [`assets/products/`](../assets/products/). For product pages, datasheets, and hardware labels. The master logo's clear-space rule applies.
 
 ## Voice
 
@@ -157,8 +205,14 @@ Write IXEAN and SIAS in capitals. Write product names as the website does: Lawin
 - On websites and apps, respect the reduced-motion setting: show the static logo instead. The animated SVG files do this automatically.
 - An animation must not flash more than three times in a second (WCAG 2.3.1). The supplied videos pass an automated brightness check; re-check any edit that adds flashes or fast cuts.
 
-## Templates
+## Layouts and templates
+
+![Twelve slides of the company deck](../assets/guidelines/pages/layouts-deck.png)
+
+![Two datasheets and four social posts](../assets/guidelines/pages/layouts-print.png)
 
 ![Previews of the business card, social frame, and email signature templates](../assets/guidelines/pages/applications.png)
+
+The company deck, datasheets, and social kit are finished pieces built from the devices above, with the copy and photographs of ixean.tech.
 
 Start from a template in [`assets/templates/`](../assets/templates/) instead of building from scratch. The list, with which file to use where, is in [for-marketing.md](for-marketing.md#templates).

@@ -11,6 +11,7 @@ The IXEAN brand in every format the team needs: the logo (vector, print, web, ap
 
 - **Download everything:** [ixean-brand-kit.zip](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest/download/ixean-brand-kit.zip) (no GitHub account needed). Video masters for editors are on the [release page](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest).
 - **Brand guidelines (PDF):** [ixean-brand-guidelines.pdf](assets/guidelines/ixean-brand-guidelines.pdf), for vendors and partners.
+- **Company deck (PDF):** [ixean-company-deck.pdf](assets/templates/slides/ixean-company-deck.pdf). Datasheets and social posts are in [`assets/templates/`](assets/templates/).
 - **See the animations live:** https://ixean-logo-motion.pages.dev
 
 ## Start here
@@ -20,7 +21,8 @@ The IXEAN brand in every format the team needs: the logo (vector, print, web, ap
 | Marketing, sales, design, events | [Which logo file to use](docs/for-marketing.md) |
 | A developer | [Using the logo in code](docs/for-developers.md) |
 | Anyone placing the logo | [Brand guidelines](docs/brand-guidelines.md): logo rules, colour, typography, pattern, motion |
-| Making a deck, letter, card, or post | [Templates](docs/for-marketing.md#templates) |
+| Making a deck, datasheet, letter, card, or post | [Templates](docs/for-marketing.md#templates) |
+| Deciding where the brand goes next | [Brand review](docs/brand-review.md): what works, what does not, and proposals |
 
 ## Brand colours
 
@@ -53,7 +55,8 @@ assets/
 ├── typography/     type scale as CSS and JSON tokens
 ├── ui/             dark and light UI theme as CSS and JSON tokens
 ├── patterns/       circuit pattern: seamless SVG tiles, 4K backgrounds, trace rule
-├── templates/      slides, letterhead, business card, email signature, social frames
+├── products/       proposed product lockups (Lawin, Uwak, Keris, ...) as SVG and PNG
+├── templates/      company deck, datasheets, social kit, letterhead, business card, email signature
 ├── guidelines/     brand guidelines PDF and its pages as PNG
 └── motion/
     ├── video/      MP4 (H.264): 16:9, square, vertical, loaders

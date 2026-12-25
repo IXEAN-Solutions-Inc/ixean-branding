@@ -7,7 +7,7 @@ Every file under `assets/` is generated from the masters in the repository root 
 | `static/build.mjs` | `assets/logo/`, `assets/web/`, `assets/app-icons/`, `assets/social/`, `assets/colors/` | [static/README.md](static/README.md) |
 | `motion/render.mjs` | `assets/motion/{video,alpha,gif,webp,poster}/` and `dist/motion-masters/` | [motion/README.md](motion/README.md) |
 | `animated-svg/build.mjs` | `assets/motion/svg/` | [../assets/motion/svg/README.md](../assets/motion/svg/README.md) |
-| `brand-system/build.mjs` | `assets/guidelines/`, `assets/patterns/`, `assets/typography/`, `assets/ui/`, `assets/templates/` | [brand-system/README.md](brand-system/README.md) |
+| `brand-system/build.mjs` | `assets/guidelines/`, `assets/patterns/`, `assets/typography/`, `assets/ui/`, `assets/products/`, `assets/templates/` | [brand-system/README.md](brand-system/README.md) |
 
 `brand-system` reads the logo SVGs and poster frames that the other builds write, so run it last.
 
@@ -31,7 +31,7 @@ node scripts/static/build.mjs
 node scripts/brand-system/build.mjs && node scripts/brand-system/verify.mjs
 ```
 
-The static build takes about a minute, the motion render about six minutes, and the brand-system build about ten seconds.
+The static build takes about a minute, the motion render about six minutes, and the brand-system build about 25 seconds.
 
 ## Releasing
 

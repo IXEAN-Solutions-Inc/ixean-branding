@@ -153,6 +153,13 @@ export async function openRenderer() {
       await context.close();
       return data;
     },
+    // Runs `fn` in the loaded page and returns its result; used to measure a layout.
+    async evaluate(html, viewport, fn) {
+      const { context, tab } = await load(html, viewport, 1);
+      const result = await tab.evaluate(fn);
+      await context.close();
+      return result;
+    },
     close: () => browser.close(),
   };
 }
