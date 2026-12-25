@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AlignmentType, Document, Footer, Header, ImageRun, LineRuleType, Packer, Paragraph, TextRun } from 'docx';
 import PptxGenJS from 'pptxgenjs';
-import { ASSETS, COLORS, FONTS, THEMES, fontFaceCss, logo, logoTag, pngPath, writeOut } from '../lib/brand.mjs';
+import { ASSETS, COLORS, COMPANY, FONTS, THEMES, fontFaceCss, logo, logoTag, pngPath, writeOut } from '../lib/brand.mjs';
 import { LINE_OPACITY, fieldSvg } from '../lib/circuit.mjs';
 
 const DIR = join(ASSETS, 'templates');
@@ -65,6 +65,7 @@ async function buildSocial(ctx) {
 // ---------- Business card ----------
 
 const CARD = { width: 85, height: 55, bleed: 3 };
+const BAND = 17; // mm of pattern along the bottom of the front, bleed included
 
 function cardHtml() {
   const pageW = CARD.width + 2 * CARD.bleed;
@@ -73,19 +74,20 @@ function cardHtml() {
   const css =
     `@page{size:${pageW}mm ${pageH}mm;margin:0}` +
     `.side{width:${pageW}mm;height:${pageH}mm;position:relative;overflow:hidden;page-break-after:always;box-sizing:border-box}` +
-    `.front{background:${COLORS.obsidian}}.front .field{position:absolute;inset:0}` +
-    `.front .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:${COLORS.obsidian};padding:4mm}` +
+    // The pattern stays in a band along the bottom edge, closed by a hairline, clear of the logo.
+    `.front{background:${COLORS.obsidian}}.front .field{position:absolute;left:0;right:0;bottom:0;height:${BAND}mm;overflow:hidden;border-top:0.2mm solid rgba(${THEMES.dark.rgb},${LINE_OPACITY})}` +
+    `.front .logo{position:absolute;left:50%;top:${(CARD.bleed * 2 + CARD.height - BAND) / 2}mm;transform:translate(-50%,-50%)}` +
     `.back{background:${COLORS.white};color:${COLORS.obsidian};padding:${CARD.bleed + 7}mm;font-family:${FONTS.sans}}` +
-    `.name{font-size:11pt;font-weight:500;letter-spacing:-0.005em;margin:0}` +
-    `.role{font:500 6pt/1 ${FONTS.mono};letter-spacing:0.14em;text-transform:uppercase;color:${COLORS.deepCyan};margin:1.6mm 0 0}` +
+    `.name{font-size:11pt;font-weight:500;letter-spacing:-0.018em;margin:0}` +
+    `.role{font:500 6pt/1 ${FONTS.mono};letter-spacing:0.0625em;text-transform:uppercase;color:${COLORS.deepCyan};margin:1.6mm 0 0}` +
     `.lines{position:absolute;left:${CARD.bleed + 7}mm;bottom:${CARD.bleed + 7}mm;font-size:7.5pt;line-height:1.5;margin:0}` +
     `.mark{position:absolute;right:${CARD.bleed + 7}mm;top:${CARD.bleed + 7}mm}`;
-  const field = fieldSvg('dark', Math.round(pageW * mm), Math.round(pageH * mm), { scale: 0.5, solid: false });
+  const field = fieldSvg('dark', Math.round(pageW * mm), Math.round(BAND * mm), { scale: 0.5, solid: false });
   return doc(
     `<body><div class="side front"><div class="field">${field}</div><div class="logo">${logoTag('horizontal-color-on-dark', { width: 52 * mm })}</div></div>` +
       `<div class="side back"><p class="name">[Full name]</p><p class="role">[Job title]</p>` +
       `<div class="mark">${logoTag('mark-on-light', { height: 11 * mm })}</div>` +
-      `<p class="lines">[name]@[domain]<br>[+00 000 000 0000]<br>[website]</p></div></body>`,
+      `<p class="lines">[name]@${COMPANY.emailDomain}<br>[+00 000 000 0000]<br>${COMPANY.website}</p></div></body>`,
     css,
   );
 }
@@ -108,8 +110,9 @@ async function buildCard(ctx) {
 
 // Table layout and inline styles only: mail clients strip <style> blocks and web fonts.
 // The solid light background keeps the obsidian logo readable when a client switches to dark mode.
-const SIGNATURE_LOGO = 'ixean-horizontal-no-tagline-on-light-320w.png';
-const MAIL_FONT = "'IBM Plex Sans', 'Segoe UI', Helvetica, Arial, sans-serif";
+// The website serves this file under /brand/, so the signature needs no extra hosting.
+const SIGNATURE_LOGO = 'ixean-horizontal-no-tagline-on-light-1024w.png';
+const MAIL_FONT = "Geist, Inter, Arial, sans-serif";
 
 function signatureHtml(logoSrc) {
   return (
@@ -118,22 +121,23 @@ function signatureHtml(logoSrc) {
     `<p style="margin:0;font-size:15px;line-height:20px;font-weight:bold">[Full name]</p>` +
     `<p style="margin:2px 0 0;font-size:12px;line-height:18px;letter-spacing:1px;text-transform:uppercase;color:${COLORS.deepCyan}">[Job title]</p>` +
     `<p style="margin:10px 0 14px;font-size:13px;line-height:19px">` +
-    `<a href="mailto:[email]" style="color:${COLORS.obsidian};text-decoration:none">[email]</a><br>[phone]<br>` +
-    `<a href="https://[website]" style="color:${COLORS.deepCyan};text-decoration:underline">[website]</a></p>` +
+    `<a href="mailto:[name]@${COMPANY.emailDomain}" style="color:${COLORS.obsidian};text-decoration:none">[name]@${COMPANY.emailDomain}</a><br>[phone]<br>` +
+    `<a href="https://${COMPANY.website}" style="color:${COLORS.deepCyan};text-decoration:underline">${COMPANY.website}</a></p>` +
     `<img src="${logoSrc}" alt="IXEAN" width="140" height="44" style="display:block;border:0;width:140px;height:44px">` +
     `</td></tr></table>`
   );
 }
 
 async function buildSignature(ctx) {
-  const hosted = `https://[your-domain]/brand/${SIGNATURE_LOGO}`;
+  const hosted = `https://${COMPANY.website}/brand/${SIGNATURE_LOGO}`;
   const file =
     `<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<title>IXEAN email signature</title>\n` +
-    `<!-- 1. Host ${SIGNATURE_LOGO} (from assets/web/) on your website and replace the img src below.\n` +
-    `     2. Replace every [placeholder].\n     3. Open this file in a browser, select the signature, copy, and paste it into your mail app's signature box. -->\n` +
+    `<!-- 1. Replace every [placeholder].\n` +
+    `     2. Open this file in a browser, select the signature, copy, and paste it into your mail app's signature box.\n` +
+    `     The logo loads from ${COMPANY.website}/brand/. If it does not show, check that the file is still published there. -->\n` +
     `<body style="margin:24px">\n${signatureHtml(hosted)}\n</body>\n</html>\n`;
   writeOut(join(DIR, 'email-signature', 'ixean-email-signature.html'), file);
-  const local = `data:image/png;base64,${readFileSync(join(ASSETS, 'web', SIGNATURE_LOGO)).toString('base64')}`;
+  const local = `data:image/png;base64,${readFileSync(pngPath(`ixean-${SIGNATURE_LOGO.replace('ixean-', '')}`)).toString('base64')}`;
   const preview = doc(`<body style="width:360px;background:${COLORS.white}">${signatureHtml(local)}</body>`);
   const png = await ctx.renderer.png(preview, 360, 190, { scale: 2 });
   writeOut(join(DIR, 'email-signature', 'ixean-email-signature-preview.png'), png);
@@ -144,7 +148,8 @@ async function buildSignature(ctx) {
 // ---------- Slide deck ----------
 
 const SLIDE = { width: 13.333, height: 7.5 };
-const SANS = 'IBM Plex Sans';
+const DISPLAY = 'Anta';
+const SANS = 'Geist';
 const MONO = 'IBM Plex Mono';
 
 async function buildSlides(ctx) {
@@ -171,8 +176,8 @@ async function buildSlides(ctx) {
   pptx.company = 'IXEAN';
   pptx.theme = { headFontFace: SANS, bodyFontFace: SANS };
 
-  const label = (theme) => ({ fontFace: MONO, fontSize: 10, charSpacing: 1.5, color: hex(THEMES[theme].accent), bold: false });
-  const title = (theme, size) => ({ fontFace: SANS, fontSize: size, color: hex(THEMES[theme].fg), charSpacing: -0.5, align: 'left', valign: 'top' });
+  const label = (theme) => ({ fontFace: MONO, fontSize: 10, charSpacing: 0.6, color: hex(THEMES[theme].accent), bold: false });
+  const title = (theme, size) => ({ fontFace: SANS, fontSize: size, bold: false, color: hex(THEMES[theme].fg), charSpacing: -0.5, align: 'left', valign: 'top' });
   const footer = (theme) => {
     const key = `horizontal-no-tagline-on-${theme}`;
     const width = 1.5;
@@ -187,7 +192,7 @@ async function buildSlides(ctx) {
     background: { data: backgrounds.title },
     objects: [
       { image: { data: image('ixean-horizontal-color-on-dark-2048w.png'), x: 0.9, y: 1.2, w: 4.2, h: 4.2 * ratio('horizontal-color-on-dark') } },
-      { placeholder: { options: { name: 'title', type: 'title', x: 0.9, y: 4.0, w: 6.8, h: 1.4, ...title('dark', 36) }, text: '[Presentation title]' } },
+      { placeholder: { options: { name: 'title', type: 'title', x: 0.9, y: 4.0, w: 6.8, h: 1.4, ...title('dark', 40), fontFace: DISPLAY }, text: '[Presentation title]' } },
       { placeholder: { options: { name: 'subtitle', type: 'body', x: 0.9, y: 5.5, w: 6.8, h: 0.5, valign: 'top', ...label('dark') }, text: '[PRESENTER · DATE]' } },
     ],
   });
@@ -197,7 +202,7 @@ async function buildSlides(ctx) {
     objects: [
       ...footer('dark'),
       { placeholder: { options: { name: 'label', type: 'body', x: 0.6, y: 2.4, w: 9, h: 0.4, ...label('dark') }, text: '[01]' } },
-      { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 2.9, w: 11, h: 1.6, ...title('dark', 48) }, text: '[Section title]' } },
+      { placeholder: { options: { name: 'title', type: 'title', x: 0.6, y: 2.9, w: 11, h: 1.6, ...title('dark', 54), fontFace: DISPLAY }, text: '[Section title]' } },
     ],
   });
   for (const theme of ['light', 'dark']) {
@@ -239,7 +244,7 @@ async function buildSlides(ctx) {
   bullets.addText(
     [
       { text: 'Pick a layout from Home > Layout: Title, Section, Content light, Content dark, Closing.', options: { bullet: true } },
-      { text: 'Install IBM Plex Sans and IBM Plex Mono first, or the text falls back to a system font.', options: { bullet: true } },
+      { text: 'Install Anta, Geist, and IBM Plex Mono first (free from Google Fonts), or the text falls back to a system font.', options: { bullet: true } },
       { text: 'Use electric cyan only on dark slides and deep cyan only on light slides.', options: { bullet: true } },
       { text: 'Do not move, resize, or recolour the logo in the footer.', options: { bullet: true } },
     ],
@@ -268,7 +273,7 @@ async function buildLetterhead() {
   const logoPx = (logoWidthMm / 25.4) * 96;
   const art = logo(key);
   const run = (text, extra = {}) => new TextRun({ text, font: SANS, size: 21, color: hex(COLORS.obsidian), ...extra });
-  const small = (text) => new TextRun({ text, font: MONO, size: 14, color: hex(COLORS.deepCyan), characterSpacing: 20 });
+  const small = (text) => new TextRun({ text, font: MONO, size: 14, color: hex(COLORS.deepCyan), characterSpacing: 10 });
   let count = 0;
   for (const [name, paper] of Object.entries(PAPER)) {
     const document = new Document({
@@ -302,14 +307,14 @@ async function buildLetterhead() {
           },
           footers: {
             default: new Footer({
-              children: [new Paragraph({ alignment: AlignmentType.LEFT, children: [small('[LEGAL NAME]  ·  [ADDRESS]  ·  [PHONE]  ·  [WEBSITE]')] })],
+              children: [new Paragraph({ alignment: AlignmentType.LEFT, children: [small(`${COMPANY.legalName.toUpperCase()}  ·  [ADDRESS]  ·  [PHONE]  ·  ${COMPANY.website.toUpperCase()}`)] })],
             }),
           },
           children: [
             new Paragraph({ children: [run('[Date]')] }),
             new Paragraph({ children: [run('[Recipient name]'), run('[Recipient address]', { break: 1 })] }),
             new Paragraph({ spacing: { before: 400 }, children: [run('[Subject]', { bold: true })] }),
-            new Paragraph({ children: [run('[Letter text. Set in IBM Plex Sans 10.5 pt. Install the font before editing, or Word substitutes another.]')] }),
+            new Paragraph({ children: [run('[Letter text. Set in Geist 10.5 pt. Install the font before editing, or Word substitutes another.]')] }),
             new Paragraph({ spacing: { before: 600 }, children: [run('[Sender name]'), run('[Job title]', { break: 1 })] }),
           ],
         },

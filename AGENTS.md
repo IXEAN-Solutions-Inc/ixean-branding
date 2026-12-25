@@ -18,9 +18,9 @@ This folder is the public repository https://github.com/IXEAN-Solutions-Inc/ixea
 - Never redraw, restyle, re-space, or substitute a font for the mark, wordmark, or tagline. Every animation must end on a frame identical to the matching PNG lockup.
 - Render logo paths with `fill-rule="evenodd"`. Without it the ring holes and letter counters fill in solid.
 - Softer tones (muted text, borders, surfaces) are the theme's text colour at an opacity step from `scripts/brand-system/steps/tokens.mjs`. Never add a fifth colour. Text never goes below 62% opacity.
-- Typography is IBM Plex Sans (text) and IBM Plex Mono (uppercase labels). Never typeset "IXEAN" or the tagline as live text in place of the logo.
+- Typography matches ixean.tech: Anta (one display headline per page), Geist (headings and text), IBM Plex Mono (uppercase labels). If the website changes its typefaces, change `scripts/brand-system/lib/brand.mjs` and `steps/tokens.mjs` to match. Never typeset "IXEAN" or the tagline as live text in place of the logo.
 - The circuit pattern (`scripts/brand-system/lib/circuit.mjs`) is supporting texture, not a logo. Keep it out of the logo's 1R clear space, and end it at a straight edge instead of cutting a hole around the logo.
-- Do not invent positioning, taglines, or tone-of-voice copy. `scripts/brand-system/lib/voice.mjs` holds only what IXEAN has supplied or approved.
+- Do not invent positioning, taglines, or tone-of-voice copy. In `scripts/brand-system/lib/voice.mjs` every "write" example is a verbatim quote from ixean.tech; keep it that way.
 
 ## How the showcase is built
 

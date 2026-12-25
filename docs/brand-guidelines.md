@@ -1,6 +1,6 @@
 # IXEAN brand guidelines
 
-How to use the IXEAN logo, colours, typography, circuit pattern, and motion. The rules apply to every file in `assets/`.
+How to use the IXEAN logo, colours, typography, circuit pattern, voice, and motion. The rules apply to every file in `assets/`.
 
 The same guidelines as a PDF for vendors and partners: [ixean-brand-guidelines.pdf](../assets/guidelines/ixean-brand-guidelines.pdf).
 
@@ -94,20 +94,22 @@ The full colour specification, with CMYK, is in [`assets/colors/colors.md`](../a
 
 ## Typography
 
-![The IXEAN type scale in IBM Plex Sans and IBM Plex Mono](../assets/guidelines/pages/typography.png)
+![The IXEAN type scale in Anta, Geist, and IBM Plex Mono](../assets/guidelines/pages/typography.png)
+
+The typefaces and sizes are the ones [ixean.tech](https://www.ixean.tech) uses.
 
 | Style | Font | Size | Line height | Tracking | Use |
 | --- | --- | --- | --- | --- | --- |
-| Display | IBM Plex Sans 400 | 64 px | 1.02 | -0.02em | One per page or slide: the main statement |
-| Heading | IBM Plex Sans 400 | 30 px | 1.15 | -0.01em | Section titles |
-| Subheading | IBM Plex Sans 500 | 18 px | 1.3 | -0.005em | Card and paragraph titles |
-| Body | IBM Plex Sans 400 | 15 px | 1.55 | 0 | Running text, lines under 70 characters |
-| Label | IBM Plex Mono 500 | 11 px | 1 | 0.14em | Eyebrows, buttons, captions, data. Always uppercase. |
+| Display | Anta 400 | 80 px | 0.92 | -0.04em | One per page or slide: the main statement. Never for paragraphs. |
+| Heading | Geist 500 | 40 px | 1.05 | -0.025em | Section titles |
+| Subheading | Geist 500 | 22 px | 1.2 | -0.018em | Card and paragraph titles |
+| Body | Geist 400 | 16 px | 1.5 | 0.01em | Running text, lines under 70 characters |
+| Label | IBM Plex Mono 500 | 12 px | 1.2 | 0.0625em | Eyebrows, buttons, captions, data. Always uppercase. |
 
-- Both families are free under the SIL Open Font License. Get them from Google Fonts, or from the `@fontsource/ibm-plex-sans` and `@fontsource/ibm-plex-mono` npm packages.
-- Large type is light, not bold: use weight 400 for display and headings.
-- The wordmark and tagline are artwork. Never type "IXEAN" or "AUTONOMOUS SYSTEMS" in Plex, or in any font, to stand in for the logo.
-- Where Plex cannot load (email, shared Office files without the fonts), fall back to Segoe UI, Helvetica, or Arial.
+- All three families are free under the SIL Open Font License. Get them from Google Fonts, or from the `@fontsource/anta`, `@fontsource/geist`, and `@fontsource/ibm-plex-mono` npm packages.
+- Anta has one weight. Do not set it below 32 px or in paragraphs.
+- The wordmark and tagline are artwork. Never type "IXEAN" or "AUTONOMOUS SYSTEMS" in Anta, or in any font, to stand in for the logo.
+- Where the fonts cannot load (email, shared Office files without the fonts), fall back to Inter or Arial, as the website does.
 
 Tokens: [`assets/typography/`](../assets/typography/typography.css).
 
@@ -124,6 +126,26 @@ A supporting texture built from the logic of the mark: ring nodes, straight trac
 - Do not put body text on top of a dense area.
 - Do not redraw it with rounded corners or angles other than 45 and 90 degrees.
 - The trace rule (`ixean-trace-rule-*.svg`) is a divider in the same style: node, trace, one 45-degree step.
+
+## Voice
+
+![Voice principles with examples from the website](../assets/guidelines/pages/voice.png)
+
+This section is a draft until IXEAN approves it. The principles describe how the home page of ixean.tech is written, and every "write" example is quoted from it.
+
+- **Lead with the outcome.** Open with what happens in the field. Explain how it works second.
+- **Give the number.** Range, frame rate, size. A figure does more than an adjective.
+- **One reason, one clause.** Add the cause after a comma or "so", in the same sentence.
+- **Plain and short.** Everyday verbs, short sentences. No buzzwords, no exclamation marks.
+
+| Write | Avoid |
+| --- | --- |
+| Drone swarms that keep flying when the signal is jammed. | Next-generation resilient swarm technology. |
+| The AI runs on the drone. Jam the signal and the mission carries on. | Our edge-native architecture ensures mission continuity. |
+| Object detection and tracking that runs on an ordinary CPU, so it fits on small drones. | State-of-the-art computer vision, optimised for efficiency. |
+| Wide-area ISR swarm · up to 8 km radius | Unmatched long-range performance |
+
+Write IXEAN and SIAS in capitals. Write product names as the website does: Lawin, Uwak, Keris, Mata, Landas, Diwa.
 
 ## Motion
 

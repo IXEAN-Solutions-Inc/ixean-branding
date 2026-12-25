@@ -20,7 +20,7 @@ A full run takes about ten seconds. `guidelines` embeds the template previews, s
 - Node 20 or later.
 - Playwright's Chromium (the lockfile pins Playwright 1.63.0).
 
-IBM Plex Sans and IBM Plex Mono come from the `@fontsource` npm packages and are embedded at render time, so the fonts do not need to be installed.
+Anta, Geist, and IBM Plex Mono come from the `@fontsource` npm packages and are embedded at render time, so the fonts do not need to be installed.
 
 ## Outputs
 
@@ -36,7 +36,7 @@ IBM Plex Sans and IBM Plex Mono come from the `@fontsource` npm packages and are
 
 | To change | Edit |
 | --- | --- |
-| Colours, font stacks, the renderer | `lib/brand.mjs` |
+| Colours, font stacks, company name and website, the renderer | `lib/brand.mjs` |
 | The circuit pattern routes, line weight, opacity | `lib/circuit.mjs` |
 | Voice and messaging page | `lib/voice.mjs` |
 | Type scale and theme opacity steps | `steps/tokens.mjs` |
@@ -54,4 +54,4 @@ IBM Plex Sans and IBM Plex Mono come from the `@fontsource` npm packages and are
 
 - PDF, PPTX, and DOCX files carry a creation time, so they are not byte-identical between runs. Their content is.
 - The business card PDF is RGB. Ghostscript is not part of this build; ask the printer to convert it, or convert it with their profile.
-- The PPTX and DOCX files name IBM Plex but do not embed it. Without the fonts installed, Office substitutes a system font.
+- The PPTX and DOCX files name Anta, Geist, and IBM Plex Mono but do not embed them. Without the fonts installed, Office substitutes a system font.

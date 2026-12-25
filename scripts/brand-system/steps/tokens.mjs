@@ -3,13 +3,13 @@
 import { join } from 'node:path';
 import { ASSETS, COLORS, FONTS, THEMES, writeOut } from '../lib/brand.mjs';
 
-// Type scale, mirrored from the motion showcase. Sizes in px at 100% zoom.
+// Type scale, taken from ixean.tech. Sizes in px at 100% zoom.
 export const TYPE = [
-  { id: 'display', label: 'Display', family: 'sans', size: 64, line: 1.02, weight: 400, tracking: '-0.02em', use: 'One per page or slide: the main statement' },
-  { id: 'heading', label: 'Heading', family: 'sans', size: 30, line: 1.15, weight: 400, tracking: '-0.01em', use: 'Section titles' },
-  { id: 'subheading', label: 'Subheading', family: 'sans', size: 18, line: 1.3, weight: 500, tracking: '-0.005em', use: 'Card and paragraph titles' },
-  { id: 'body', label: 'Body', family: 'sans', size: 15, line: 1.55, weight: 400, tracking: '0', use: 'Running text. Keep lines under 70 characters.' },
-  { id: 'label', label: 'Label', family: 'mono', size: 11, line: 1, weight: 500, tracking: '0.14em', upper: true, use: 'Eyebrows, buttons, captions, data. Always uppercase.' },
+  { id: 'display', label: 'Display', family: 'display', face: 'Anta', size: 80, line: 0.92, weight: 400, tracking: '-0.04em', use: 'One per page or slide: the main statement. Never for paragraphs.' },
+  { id: 'heading', label: 'Heading', family: 'sans', face: 'Geist', size: 40, line: 1.05, weight: 500, tracking: '-0.025em', use: 'Section titles' },
+  { id: 'subheading', label: 'Subheading', family: 'sans', face: 'Geist', size: 22, line: 1.2, weight: 500, tracking: '-0.018em', use: 'Card and paragraph titles' },
+  { id: 'body', label: 'Body', family: 'sans', face: 'Geist', size: 16, line: 1.5, weight: 400, tracking: '0.01em', use: 'Running text. Keep lines under 70 characters.' },
+  { id: 'label', label: 'Label', family: 'mono', face: 'IBM Plex Mono', size: 12, line: 1.2, weight: 500, tracking: '0.0625em', upper: true, use: 'Eyebrows, buttons, captions, data. Always uppercase.' },
 ];
 
 // Opacity steps of the theme foreground. Contrast figures in docs/brand-guidelines.md are measured on these.
@@ -28,15 +28,15 @@ function typographyCss() {
       `.ixean-${t.id} { font: var(--ixean-type-${t.id}); letter-spacing: var(--ixean-type-${t.id}-tracking);${t.upper ? ' text-transform: uppercase;' : ''} }`,
   ).join('\n');
   return (
-    `/* IXEAN typography. Load IBM Plex Sans (400, 500, 600) and IBM Plex Mono (400, 500) yourself:\n` +
-    `   npm install @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono, or Google Fonts. */\n` +
-    `:root {\n  --ixean-font-sans: ${FONTS.sans};\n  --ixean-font-mono: ${FONTS.mono};\n${vars}\n}\n\n${classes}\n`
+    `/* IXEAN typography, matching ixean.tech. Load Anta (400), Geist (400, 500) and IBM Plex Mono (500) yourself:\n` +
+    `   npm install @fontsource/anta @fontsource/geist @fontsource/ibm-plex-mono, or Google Fonts. */\n` +
+    `:root {\n  --ixean-font-display: ${FONTS.display};\n  --ixean-font-sans: ${FONTS.sans};\n  --ixean-font-mono: ${FONTS.mono};\n${vars}\n}\n\n${classes}\n`
   );
 }
 
 // W3C Design Tokens format.
 function typographyJson() {
-  const font = { $type: 'fontFamily', sans: { $value: ['IBM Plex Sans', 'system-ui', 'sans-serif'] }, mono: { $value: ['IBM Plex Mono', 'ui-monospace', 'monospace'] } };
+  const font = { $type: 'fontFamily', display: { $value: ['Anta', 'Geist', 'Arial', 'sans-serif'] }, sans: { $value: ['Geist', 'Inter', 'Arial', 'sans-serif'] }, mono: { $value: ['IBM Plex Mono', 'ui-monospace', 'monospace'] } };
   const type = { $type: 'typography' };
   for (const t of TYPE) {
     type[t.id] = {

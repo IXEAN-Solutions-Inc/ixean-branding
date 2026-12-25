@@ -26,15 +26,15 @@ const CSS = `
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:${COLORS.white}}
-body{font:400 13px/1.5 ${FONTS.sans};color:${COLORS.obsidian};-webkit-font-smoothing:antialiased}
+body{font:400 13px/1.5 ${FONTS.sans};letter-spacing:0.01em;color:${COLORS.obsidian};-webkit-font-smoothing:antialiased}
 svg{display:block}
 .page{width:${PAGE.width}px;height:${PAGE.height}px;position:relative;overflow:hidden;page-break-after:always;padding:56px 56px 64px;background:${COLORS.white};color:${COLORS.obsidian};--fg:18,18,18;--accent:${COLORS.deepCyan}}
 .page.dark{background:${COLORS.obsidian};color:${COLORS.white};--fg:244,246,248;--accent:${COLORS.electricCyan}}
-.mono{font:500 9.5px/1.3 ${FONTS.mono};letter-spacing:0.14em;text-transform:uppercase}
+.mono{font:500 10px/1.3 ${FONTS.mono};letter-spacing:0.0625em;text-transform:uppercase}
 .eyebrow{color:var(--accent);margin:0 0 14px}
-h1{font-weight:400;font-size:54px;line-height:1.02;letter-spacing:-0.02em;margin:0}
-h2{font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-0.01em;margin:0 0 10px}
-h3{font-weight:500;font-size:14px;letter-spacing:-0.005em;margin:0 0 3px}
+h1{font:400 60px/0.92 ${FONTS.display};letter-spacing:-0.04em;margin:0}
+h2{font-weight:500;font-size:32px;line-height:1.05;letter-spacing:-0.025em;margin:0 0 12px}
+h3{font-weight:500;font-size:14px;letter-spacing:-0.01em;margin:0 0 3px}
 p{margin:0}
 .lede{max-width:74ch;color:rgba(var(--fg),${ALPHA.muted});margin-bottom:26px}
 .muted{color:rgba(var(--fg),${ALPHA.muted})}
@@ -48,7 +48,7 @@ p{margin:0}
 .cap p{color:rgba(var(--fg),${ALPHA.muted});font-size:11.5px;line-height:1.4}
 table{border-collapse:collapse;width:100%;font-size:12px}
 th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid rgba(var(--fg),${ALPHA.line});vertical-align:middle}
-th{font:500 9.5px/1.3 ${FONTS.mono};letter-spacing:0.14em;text-transform:uppercase;color:rgba(var(--fg),${ALPHA.faint})}
+th{font:500 10px/1.3 ${FONTS.mono};letter-spacing:0.0625em;text-transform:uppercase;color:rgba(var(--fg),${ALPHA.faint})}
 .chip{display:inline-flex;align-items:center;justify-content:center;width:64px;height:26px;font:500 11px/1 ${FONTS.mono};border:1px solid rgba(var(--fg),${ALPHA.lineStrong})}
 .no{position:absolute;right:8px;top:8px;width:18px;height:18px}
 ul{margin:0;padding-left:16px}li{margin:0 0 5px}
@@ -68,11 +68,11 @@ const head = (eyebrow, title, lede) => `<p class="mono eyebrow">${eyebrow}</p><h
 function cover() {
   return (
     `<section class="page dark" id="cover" style="padding:0">` +
-    `<div style="position:absolute;left:640px;top:0">${fieldSvg('dark', PAGE.width - 640, PAGE.height, { scale: 1.2 })}</div>` +
+    `<div style="position:absolute;left:640px;top:0;border-left:1px solid rgba(244,246,248,${LINE_OPACITY})">${fieldSvg('dark', PAGE.width - 640, PAGE.height, { scale: 1.2 })}</div>` +
     `<div style="position:absolute;left:0;top:0;bottom:0;width:640px;padding:112px;display:flex;flex-direction:column;justify-content:space-between">` +
     `${logoTag('horizontal-color-on-dark', { width: 330 })}` +
     `<div><p class="mono eyebrow">Version ${VERSION}</p><h1>Brand guidelines</h1>` +
-    `<p class="muted" style="margin-top:18px;max-width:44ch">How to use the IXEAN logo, colours, typography, circuit pattern, motion, and templates.</p></div></div></section>`
+    `<p class="muted" style="margin-top:22px;max-width:44ch">How to use the IXEAN logo, colours, typography, circuit pattern, motion, and templates.</p></div></div></section>`
   );
 }
 
@@ -198,19 +198,19 @@ function misuse(n) {
 }
 
 function typography(n) {
-  const sample = { display: 'Display headline', heading: 'Section titles sit here', subheading: 'Card and paragraph titles', body: 'Body text is set in IBM Plex Sans Regular with generous line height.', label: 'Label · 02 · Data' };
+  const sample = { display: 'Display headline', heading: 'Section titles sit here', subheading: 'Card and paragraph titles', body: 'Body text is set in Geist Regular with open line height.', label: 'Label · 02 · Data' };
   const rows = TYPE.map((t) => {
     const size = t.size;
     const style = `font:${t.weight} ${size}px/${t.line} ${FONTS[t.family]};letter-spacing:${t.tracking};${t.upper ? 'text-transform:uppercase;' : ''}`;
-    return `<tr><td style="width:120px"><span class="mono muted">${t.label}</span></td><td style="${style}padding-top:10px;padding-bottom:10px">${sample[t.id]}</td><td style="width:250px;font-size:11.5px" class="muted">${t.family === 'sans' ? 'Plex Sans' : 'Plex Mono'} ${t.weight} · ${t.size} px · ${t.tracking === '0' ? 'no' : t.tracking} tracking<br>${t.use}</td></tr>`;
+    return `<tr><td style="width:120px"><span class="mono muted">${t.label}</span></td><td style="${style}padding-top:12px;padding-bottom:12px">${sample[t.id]}</td><td style="width:270px;font-size:11.5px;letter-spacing:0.01em" class="muted">${t.face} ${t.weight} · ${t.size} px · ${t.tracking === '0' ? 'no' : t.tracking} tracking<br>${t.use}</td></tr>`;
   }).join('');
   return (
-    head(`${n} · Typography`, 'IBM Plex Sans and IBM Plex Mono', 'Plex Sans carries headings and text. Plex Mono, uppercase and widely spaced, carries labels, buttons, and data. Both are free under the SIL Open Font License.') +
+    head(`${n} · Typography`, 'Anta, Geist, and IBM Plex Mono', 'The same three typefaces as ixean.tech. Anta is for the one big statement. Geist carries headings and text. IBM Plex Mono, uppercase, carries labels and data. All three are free under the SIL Open Font License.') +
     `<table>${rows}</table>` +
     `<div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:20px;font-size:12px">` +
-    `<div><h3>Weights</h3><p class="muted">Sans 400 for display, headings, and body. Sans 500 for small titles and emphasis. Mono 500 for labels. Avoid bold display type.</p></div>` +
-    `<div><h3>Never retype the logo</h3><p class="muted">The wordmark and tagline are artwork, not Plex. Do not type IXEAN in any font to stand in for the logo.</p></div>` +
-    `<div><h3>Fallbacks</h3><p class="muted">Where Plex cannot load (email, shared Office files), use the system sans: Segoe UI, Helvetica, or Arial.</p></div></div>`
+    `<div><h3>Weights</h3><p class="muted">Anta has one weight. Geist 500 for headings and titles, 400 for text. Plex Mono 500 for labels. Do not set Anta below 32 px or in paragraphs.</p></div>` +
+    `<div><h3>Never retype the logo</h3><p class="muted">The wordmark and tagline are artwork, not Anta. Do not type IXEAN in any font to stand in for the logo.</p></div>` +
+    `<div><h3>Fallbacks</h3><p class="muted">Where the fonts cannot load (email, shared Office files), use Inter or Arial, as the website does.</p></div></div>`
   );
 }
 

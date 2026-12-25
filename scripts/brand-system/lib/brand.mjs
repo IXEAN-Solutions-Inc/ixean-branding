@@ -83,11 +83,13 @@ export function logoTag(key, { width, height, attrs = '' } = {}) {
 export const pngPath = (name) => join(ASSETS, 'logo', 'png', name);
 export const dataUri = (path, mime) => `data:${mime};base64,${readFileSync(path).toString('base64')}`;
 
-// IBM Plex (SIL Open Font License 1.1), embedded so renders do not depend on installed fonts.
+// The typefaces of ixean.tech: Anta (display), Geist (text), IBM Plex Mono (labels). All SIL Open Font
+// License 1.1, embedded so renders do not depend on installed fonts.
 const FONT_FILES = [
-  ['IBM Plex Sans', 400, '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2'],
-  ['IBM Plex Sans', 500, '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2'],
-  ['IBM Plex Sans', 600, '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2'],
+  ['Anta', 400, '@fontsource/anta/files/anta-latin-400-normal.woff2'],
+  ['Geist', 400, '@fontsource/geist/files/geist-latin-400-normal.woff2'],
+  ['Geist', 500, '@fontsource/geist/files/geist-latin-500-normal.woff2'],
+  ['Geist', 600, '@fontsource/geist/files/geist-latin-600-normal.woff2'],
   ['IBM Plex Mono', 400, '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2'],
   ['IBM Plex Mono', 500, '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2'],
 ];
@@ -99,10 +101,13 @@ export function fontFaceCss() {
   }).join('');
 }
 
-// Single-quoted family names, so a stack can sit inside an inline style attribute.
+// The stacks ixean.tech uses. Single-quoted family names, so a stack can sit inside an inline style attribute.
+export const COMPANY = { legalName: 'IXEAN Solutions Inc.', website: 'www.ixean.tech', emailDomain: 'ixean.tech' };
+
 export const FONTS = {
-  sans: "'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif",
-  mono: "'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace",
+  display: "Anta, Geist, Arial, sans-serif",
+  sans: "Geist, Inter, Arial, sans-serif",
+  mono: "'IBM Plex Mono', 'JetBrains Mono', Menlo, monospace",
 };
 
 export function writeOut(path, data) {

@@ -35,7 +35,7 @@ CMYK values, tokens, and swatch files: [`assets/colors/`](assets/colors/colors.m
 
 ## Typography
 
-IBM Plex Sans for headings and text, IBM Plex Mono (uppercase, widely spaced) for labels and data. Both are free under the SIL Open Font License. The wordmark and tagline are artwork: never retype them in Plex or any other font.
+The same three typefaces as [ixean.tech](https://www.ixean.tech): Anta for the one big headline, Geist for headings and text, IBM Plex Mono (uppercase) for labels and data. All three are free under the SIL Open Font License. The wordmark and tagline are artwork: never retype them in Anta or any other font.
 
 ## What is in the repository
 

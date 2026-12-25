@@ -27,20 +27,21 @@ module.exports = { presets: [require("./tailwind.preset.js")] };
 
 ## Typography
 
-IBM Plex Sans for headings and text, IBM Plex Mono for labels and data. Load the fonts yourself, then use the tokens in `assets/typography/`:
+The same typefaces as the website: Anta for the display headline, Geist for headings and text, IBM Plex Mono for labels and data. Load the fonts yourself, then use the tokens in `assets/typography/`:
 
 ```bash
-npm install @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono
+npm install @fontsource/anta @fontsource/geist @fontsource/ibm-plex-mono
 ```
 
 ```css
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/anta/400.css";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "./typography.css";
 ```
 
-`typography.css` defines `--ixean-font-sans`, `--ixean-font-mono`, a `--ixean-type-*` shorthand per style, and the classes `.ixean-display`, `.ixean-heading`, `.ixean-subheading`, `.ixean-body`, `.ixean-label`. `typography.tokens.json` holds the same scale in the W3C Design Tokens format.
+`typography.css` defines `--ixean-font-display`, `--ixean-font-sans`, `--ixean-font-mono`, a `--ixean-type-*` shorthand per style, and the classes `.ixean-display`, `.ixean-heading`, `.ixean-subheading`, `.ixean-body`, `.ixean-label`. `typography.tokens.json` holds the same scale in the W3C Design Tokens format.
 
 Never render the name as live text in place of the logo. Use the SVG.
 

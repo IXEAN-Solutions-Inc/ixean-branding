@@ -25,14 +25,14 @@ To get everything at once, download [ixean-brand-kit.zip](https://github.com/IXE
 
 ## Templates
 
-Everything is in `assets/templates/`. Replace the text in [square brackets]. For slides, letterhead, and business cards, install IBM Plex Sans and IBM Plex Mono first (free from Google Fonts); without them the text falls back to a system font.
+Everything is in `assets/templates/`. Replace the text in [square brackets]. For slides, letterhead, and business cards, install Anta, Geist, and IBM Plex Mono first (free from Google Fonts); without them the text falls back to a system font.
 
 | You need | File | Notes |
 | --- | --- | --- |
 | A presentation | `slides/ixean-presentation-template.pptx` | Five layouts: Title, Section, Content light, Content dark, Closing. Opens in PowerPoint and Keynote. For Google Slides, upload it to Drive and open it there. |
 | A letter | `letterhead/ixean-letterhead-a4.docx` or `-letter.docx` | Logo in the header at 55 mm. Fill in the footer line once and save your own copy. |
 | Business cards | `business-card/ixean-business-card-85x55mm-bleed3mm-rgb.pdf` | 85 × 55 mm with 3 mm bleed, front and back. It is RGB: ask the printer to convert to CMYK. Open in Illustrator or Affinity to set the name and details. |
-| An email signature | `email-signature/ixean-email-signature.html` | Follow the three steps in the comment at the top of the file. The logo image must be hosted on the website first. |
+| An email signature | `email-signature/ixean-email-signature.html` | Follow the two steps in the comment at the top of the file. The logo loads from `www.ixean.tech/brand/`. |
 | A social post or story | `social/ixean-post-square-1080x1080-*.png`, `ixean-post-portrait-1080x1350-*.png`, `ixean-story-1080x1920-*.png` | Brand background with the logo already placed. Add your text or image above the line. Dark and light. |
 | A video title card | `social/ixean-title-card-1920x1080-*.png` | Background for a title or end slate in a video editor. |
 | A video-call background | `social/ixean-video-call-background-1920x1080-*.png` | For Zoom, Teams, and Meet. The logo is top right, clear of your head. Your own preview may show it mirrored; other people see it the right way round. |
