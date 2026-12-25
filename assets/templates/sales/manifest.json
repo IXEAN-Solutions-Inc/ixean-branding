@@ -1,0 +1,170 @@
+{
+  "group": "Sales and press",
+  "intro": "Documents for buyers, partners and journalists. The PowerPoint versions have editable text.",
+  "items": [
+    {
+      "title": "Capability statement",
+      "note": "One page for procurement offices and forums. Add the registration numbers and past projects.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-capability-statement.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/sales/ixean-capability-statement.pptx"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-capability-statement.png"
+      ]
+    },
+    {
+      "title": "Company brochure",
+      "note": "Eight A4 pages. Add the phone number and street address on the back page.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-brochure.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/sales/ixean-brochure.pptx"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-brochure-01.png",
+        "templates/sales/previews/ixean-brochure-02.png",
+        "templates/sales/previews/ixean-brochure-03.png",
+        "templates/sales/previews/ixean-brochure-04.png",
+        "templates/sales/previews/ixean-brochure-05.png",
+        "templates/sales/previews/ixean-brochure-06.png",
+        "templates/sales/previews/ixean-brochure-07.png",
+        "templates/sales/previews/ixean-brochure-08.png"
+      ]
+    },
+    {
+      "title": "Industry sheet: Defense",
+      "note": "One page with the problem, the systems that fit and how they would work.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-industry-defense.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-industry-defense.png"
+      ]
+    },
+    {
+      "title": "Industry sheet: Infrastructure",
+      "note": "One page with the problem, the systems that fit and how they would work.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-industry-critical-infrastructure.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-industry-critical-infrastructure.png"
+      ]
+    },
+    {
+      "title": "Industry sheet: Logistics",
+      "note": "One page with the problem, the systems that fit and how they would work.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-industry-logistics.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-industry-logistics.png"
+      ]
+    },
+    {
+      "title": "Industry sheet: Agriculture",
+      "note": "One page with the problem, the systems that fit and how they would work.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-industry-agriculture.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-industry-agriculture.png"
+      ]
+    },
+    {
+      "title": "Lawin Urban datasheet",
+      "note": "Completes the datasheet set.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-datasheet-lawin-urban.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-datasheet-lawin-urban.png"
+      ]
+    },
+    {
+      "title": "Lawin Solar datasheet",
+      "note": "Completes the datasheet set.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-datasheet-lawin-solar.pdf"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-datasheet-lawin-solar.png"
+      ]
+    },
+    {
+      "title": "Case study template",
+      "note": "Every field is a placeholder. Fill it only with a real project the client has approved.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-case-study-template.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/sales/ixean-case-study-template.pptx"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-case-study-template.png"
+      ]
+    },
+    {
+      "title": "Press fact sheet",
+      "note": "Company facts, milestones, leadership and photographs for journalists.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "templates/sales/ixean-press-fact-sheet.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "templates/sales/ixean-press-fact-sheet.pptx"
+        }
+      ],
+      "previews": [
+        "templates/sales/previews/ixean-press-fact-sheet-01.png",
+        "templates/sales/previews/ixean-press-fact-sheet-02.png"
+      ]
+    }
+  ]
+}

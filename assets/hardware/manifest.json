@@ -1,0 +1,74 @@
+{
+  "group": "Hardware and packaging",
+  "intro": "Labels for the drones and their boxes. These use the proposed product lockups, and engineering must supply the ratings and safety wording.",
+  "items": [
+    {
+      "title": "Rating plates",
+      "note": "105 × 60 mm, one for each drone.",
+      "status": "proposed",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "hardware/ixean-rating-plates-105x60mm.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "hardware/ixean-rating-plates-105x60mm.pptx"
+        }
+      ],
+      "previews": [
+        "hardware/previews/ixean-rating-plates-105x60mm-01.png",
+        "hardware/previews/ixean-rating-plates-105x60mm-02.png",
+        "hardware/previews/ixean-rating-plates-105x60mm-03.png"
+      ]
+    },
+    {
+      "title": "Airframe decals",
+      "note": "Names, drone numbers and warnings.",
+      "status": "proposed",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "hardware/ixean-airframe-decals-a4.pdf"
+        }
+      ],
+      "previews": [
+        "hardware/previews/ixean-airframe-decals-a4.png"
+      ]
+    },
+    {
+      "title": "Box panels",
+      "note": "Front panel for each drone. Resize to the real box.",
+      "status": "proposed",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "hardware/ixean-box-panels.pdf"
+        }
+      ],
+      "previews": [
+        "hardware/previews/ixean-box-panels-01.png",
+        "hardware/previews/ixean-box-panels-02.png",
+        "hardware/previews/ixean-box-panels-03.png"
+      ]
+    },
+    {
+      "title": "Shipping label",
+      "note": "100 × 150 mm.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PDF",
+          "path": "hardware/ixean-shipping-label-100x150mm.pdf"
+        },
+        {
+          "label": "PPTX",
+          "path": "hardware/ixean-shipping-label-100x150mm.pptx"
+        }
+      ],
+      "previews": [
+        "hardware/previews/ixean-shipping-label-100x150mm.png"
+      ]
+    }
+  ]
+}

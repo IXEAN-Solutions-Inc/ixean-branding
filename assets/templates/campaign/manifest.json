@@ -1,0 +1,78 @@
+{
+  "group": "Social post templates",
+  "intro": "Portrait posts (1080 × 1350) for news, events, workshops and hiring. Edit the text in PowerPoint, then export the slide as PNG.",
+  "items": [
+    {
+      "title": "News post",
+      "note": "A filled example and a blank.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PPTX",
+          "path": "templates/campaign/ixean-post-news.pptx"
+        }
+      ],
+      "previews": [
+        "templates/campaign/previews/ixean-post-news-01.png",
+        "templates/campaign/previews/ixean-post-news-02.png"
+      ]
+    },
+    {
+      "title": "Event post",
+      "note": "For forums and exhibitions.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PPTX",
+          "path": "templates/campaign/ixean-post-event.pptx"
+        }
+      ],
+      "previews": [
+        "templates/campaign/previews/ixean-post-event.png"
+      ]
+    },
+    {
+      "title": "Workshop post",
+      "note": "For the “Build Your Drones” series.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PPTX",
+          "path": "templates/campaign/ixean-post-workshop.pptx"
+        }
+      ],
+      "previews": [
+        "templates/campaign/previews/ixean-post-workshop.png"
+      ]
+    },
+    {
+      "title": "Hiring post",
+      "note": "A filled example with the open Robotics Engineer role, and a blank.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PPTX",
+          "path": "templates/campaign/ixean-post-hiring.pptx"
+        }
+      ],
+      "previews": [
+        "templates/campaign/previews/ixean-post-hiring-01.png",
+        "templates/campaign/previews/ixean-post-hiring-02.png"
+      ]
+    },
+    {
+      "title": "Quote post",
+      "note": "For a speaker or engineer.",
+      "status": "template",
+      "files": [
+        {
+          "label": "PPTX",
+          "path": "templates/campaign/ixean-post-quote.pptx"
+        }
+      ],
+      "previews": [
+        "templates/campaign/previews/ixean-post-quote.png"
+      ]
+    }
+  ]
+}

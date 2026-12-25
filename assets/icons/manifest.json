@@ -1,0 +1,25 @@
+{
+  "group": "Icons",
+  "intro": "Thirty line icons for the website, decks and the operator interface. They are drawn from the mark’s ring nodes and 45-degree corners.",
+  "items": [
+    {
+      "title": "Icon set",
+      "note": "Each icon is a separate SVG that takes the text color. The sprite holds all thirty.",
+      "status": "ready",
+      "files": [
+        {
+          "label": "SVG",
+          "path": "icons/ixean-icons-sprite.svg"
+        },
+        {
+          "label": "PDF",
+          "path": "icons/ixean-icon-sheet.pdf"
+        }
+      ],
+      "previews": [
+        "icons/previews/ixean-icon-sheet-01.png",
+        "icons/previews/ixean-icon-sheet-02.png"
+      ]
+    }
+  ]
+}
