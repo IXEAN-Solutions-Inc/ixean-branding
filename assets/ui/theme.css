@@ -1,0 +1,27 @@
+/* IXEAN UI theme. Dark is the default; add data-ixean-theme="light" to any element for the light theme.
+   Electric cyan is the accent on dark and deep cyan on light: never swap them. */
+:root, [data-ixean-theme="dark"] {
+  --ixean-bg: #121212;
+  --ixean-text: #F4F6F8;
+  --ixean-accent: #00CFEF;
+  --ixean-text-muted: rgba(244, 246, 248, 0.74);
+  --ixean-text-faint: rgba(244, 246, 248, 0.62);
+  --ixean-line: rgba(244, 246, 248, 0.1);
+  --ixean-line-strong: rgba(244, 246, 248, 0.22);
+  --ixean-surface: rgba(244, 246, 248, 0.04);
+  --ixean-on-accent: #121212;
+  color-scheme: dark;
+}
+
+[data-ixean-theme="light"] {
+  --ixean-bg: #F4F6F8;
+  --ixean-text: #121212;
+  --ixean-accent: #1B5F6F;
+  --ixean-text-muted: rgba(18, 18, 18, 0.74);
+  --ixean-text-faint: rgba(18, 18, 18, 0.62);
+  --ixean-line: rgba(18, 18, 18, 0.1);
+  --ixean-line-strong: rgba(18, 18, 18, 0.22);
+  --ixean-surface: rgba(18, 18, 18, 0.04);
+  --ixean-on-accent: #F4F6F8;
+  color-scheme: light;
+}

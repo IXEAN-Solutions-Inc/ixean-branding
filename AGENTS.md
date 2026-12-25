@@ -1,6 +1,6 @@
 # AGENTS.md
 
-IXEAN logo masters, a single-file animated logo showcase, and the generated brand assets built from both. Read `README.md` first for the colour table and the file layout, then `docs/asset-requirements.md` for what is done and what is open.
+IXEAN logo masters, a single-file animated logo showcase, and the generated brand assets built from both: logo files, motion, guidelines, tokens, the circuit pattern, and templates. Read `README.md` first for the colour table and the file layout, then `docs/asset-requirements.md` for what is done and what is open.
 
 ## Scope
 
@@ -17,6 +17,10 @@ This folder is the public repository https://github.com/IXEAN-Solutions-Inc/ixea
 - Use only the four brand colours: obsidian `#121212`, white `#F4F6F8`, electric cyan `#00CFEF`, deep cyan `#1B5F6F`. Electric cyan belongs on dark backgrounds and deep cyan on light ones.
 - Never redraw, restyle, re-space, or substitute a font for the mark, wordmark, or tagline. Every animation must end on a frame identical to the matching PNG lockup.
 - Render logo paths with `fill-rule="evenodd"`. Without it the ring holes and letter counters fill in solid.
+- Softer tones (muted text, borders, surfaces) are the theme's text colour at an opacity step from `scripts/brand-system/steps/tokens.mjs`. Never add a fifth colour. Text never goes below 62% opacity.
+- Typography is IBM Plex Sans (text) and IBM Plex Mono (uppercase labels). Never typeset "IXEAN" or the tagline as live text in place of the logo.
+- The circuit pattern (`scripts/brand-system/lib/circuit.mjs`) is supporting texture, not a logo. Keep it out of the logo's 1R clear space, and end it at a straight edge instead of cutting a hole around the logo.
+- Do not invent positioning, taglines, or tone-of-voice copy. `scripts/brand-system/lib/voice.mjs` holds only what IXEAN has supplied or approved.
 
 ## How the showcase is built
 
@@ -46,6 +50,15 @@ There are no automated tests. Verify in a real browser with `npx -y chrome-devto
 6. Click Replay several times and confirm the stage's animation count does not grow.
 
 Report what was checked by eye and what was measured. Do not call a frame "pixel-identical" without a pixel diff.
+
+## Changing the brand system
+
+Guidelines, tokens, pattern, and templates come from `scripts/brand-system/` (see its README). After a change:
+
+1. Run `node scripts/brand-system/build.mjs` and `node scripts/brand-system/verify.mjs`.
+2. Read every changed PNG in `assets/guidelines/pages/` and `assets/templates/` by eye. Check for clipped logos, overflowing grids, and pattern lines entering a logo's clear space.
+3. For the PPTX and DOCX, convert to PDF with `soffice --headless --convert-to pdf` and look at the pages. A valid zip is not proof that the file renders.
+4. If a page was added or removed, update the image links in `docs/brand-guidelines.md`.
 
 ## Deploying
 

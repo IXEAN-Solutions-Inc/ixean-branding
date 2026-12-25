@@ -1,8 +1,16 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/web/ixean-horizontal-color-on-dark-640w.png">
+    <img src="assets/web/ixean-horizontal-color-on-light-640w.png" alt="IXEAN Autonomous Systems" width="320">
+  </picture>
+</p>
+
 # IXEAN brand assets
 
-The IXEAN logo in every format the team needs: vector, print, web, app icons, social, and animated.
+The IXEAN brand in every format the team needs: the logo (vector, print, web, app icons, social, animated), colours, typography, the circuit pattern, and ready-to-use templates.
 
 - **Download everything:** [ixean-brand-kit.zip](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest/download/ixean-brand-kit.zip) (no GitHub account needed). Video masters for editors are on the [release page](https://github.com/IXEAN-Solutions-Inc/ixean-branding/releases/latest).
+- **Brand guidelines (PDF):** [ixean-brand-guidelines.pdf](assets/guidelines/ixean-brand-guidelines.pdf), for vendors and partners.
 - **See the animations live:** https://ixean-logo-motion.pages.dev
 
 ## Start here
@@ -11,7 +19,8 @@ The IXEAN logo in every format the team needs: vector, print, web, app icons, so
 | --- | --- |
 | Marketing, sales, design, events | [Which logo file to use](docs/for-marketing.md) |
 | A developer | [Using the logo in code](docs/for-developers.md) |
-| Anyone placing the logo | [Logo guidelines](docs/brand-guidelines.md): clear space, minimum size, what not to do |
+| Anyone placing the logo | [Brand guidelines](docs/brand-guidelines.md): logo rules, colour, typography, pattern, motion |
+| Making a deck, letter, card, or post | [Templates](docs/for-marketing.md#templates) |
 
 ## Brand colours
 
@@ -22,7 +31,11 @@ The IXEAN logo in every format the team needs: vector, print, web, app icons, so
 | Electric cyan | `#00CFEF` | 0, 207, 239 | Tagline and accents on dark backgrounds only |
 | Deep cyan | `#1B5F6F` | 27, 95, 111 | Tagline and accents on light backgrounds only |
 
-CMYK values, tokens, and swatch files: [`assets/colors/`](assets/colors/colors.md).
+CMYK values, tokens, and swatch files: [`assets/colors/`](assets/colors/colors.md). Contrast ratios: [brand guidelines](docs/brand-guidelines.md#colour).
+
+## Typography
+
+IBM Plex Sans for headings and text, IBM Plex Mono (uppercase, widely spaced) for labels and data. Both are free under the SIL Open Font License. The wordmark and tagline are artwork: never retype them in Plex or any other font.
 
 ## What is in the repository
 
@@ -37,6 +50,11 @@ assets/
 ├── app-icons/      favicon, apple-touch icon, PWA, iOS, Android, Google Play
 ├── social/         avatars, link-preview images, LinkedIn, Facebook, X, YouTube banners
 ├── colors/         CSS, SCSS, JSON, Tailwind tokens, Adobe swatches
+├── typography/     type scale as CSS and JSON tokens
+├── ui/             dark and light UI theme as CSS and JSON tokens
+├── patterns/       circuit pattern: seamless SVG tiles, 4K backgrounds, trace rule
+├── templates/      slides, letterhead, business card, email signature, social frames
+├── guidelines/     brand guidelines PDF and its pages as PNG
 └── motion/
     ├── video/      MP4 (H.264): 16:9, square, vertical, loaders
     ├── alpha/      WebM with transparency for websites

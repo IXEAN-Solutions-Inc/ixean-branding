@@ -1,0 +1,22 @@
+/* IXEAN typography. Load IBM Plex Sans (400, 500, 600) and IBM Plex Mono (400, 500) yourself:
+   npm install @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono, or Google Fonts. */
+:root {
+  --ixean-font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
+  --ixean-font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --ixean-type-display: 400 64px/1.02 var(--ixean-font-sans);
+  --ixean-type-display-tracking: -0.02em;
+  --ixean-type-heading: 400 30px/1.15 var(--ixean-font-sans);
+  --ixean-type-heading-tracking: -0.01em;
+  --ixean-type-subheading: 500 18px/1.3 var(--ixean-font-sans);
+  --ixean-type-subheading-tracking: -0.005em;
+  --ixean-type-body: 400 15px/1.55 var(--ixean-font-sans);
+  --ixean-type-body-tracking: 0;
+  --ixean-type-label: 500 11px/1 var(--ixean-font-mono);
+  --ixean-type-label-tracking: 0.14em;
+}
+
+.ixean-display { font: var(--ixean-type-display); letter-spacing: var(--ixean-type-display-tracking); }
+.ixean-heading { font: var(--ixean-type-heading); letter-spacing: var(--ixean-type-heading-tracking); }
+.ixean-subheading { font: var(--ixean-type-subheading); letter-spacing: var(--ixean-type-subheading-tracking); }
+.ixean-body { font: var(--ixean-type-body); letter-spacing: var(--ixean-type-body-tracking); }
+.ixean-label { font: var(--ixean-type-label); letter-spacing: var(--ixean-type-label-tracking); text-transform: uppercase; }

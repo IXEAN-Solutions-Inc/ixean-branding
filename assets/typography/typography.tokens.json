@@ -1,0 +1,72 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "IBM Plex Sans",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": "64px",
+        "lineHeight": 1.02,
+        "letterSpacing": "-0.02em"
+      },
+      "$description": "One per page or slide: the main statement"
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": "30px",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.01em"
+      },
+      "$description": "Section titles"
+    },
+    "subheading": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 500,
+        "fontSize": "18px",
+        "lineHeight": 1.3,
+        "letterSpacing": "-0.005em"
+      },
+      "$description": "Card and paragraph titles"
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.sans}",
+        "fontWeight": 400,
+        "fontSize": "15px",
+        "lineHeight": 1.55,
+        "letterSpacing": "0"
+      },
+      "$description": "Running text. Keep lines under 70 characters."
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.mono}",
+        "fontWeight": 500,
+        "fontSize": "11px",
+        "lineHeight": 1,
+        "letterSpacing": "0.14em"
+      },
+      "$description": "Eyebrows, buttons, captions, data. Always uppercase."
+    }
+  }
+}
